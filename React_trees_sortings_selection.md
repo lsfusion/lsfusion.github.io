@@ -109,7 +109,7 @@ A change through the controller is sent at once, as the group's whole list — t
 
 A [tree](#trees)'s sortings are the tree's, as its [user filters](/React_filters_and_toolbar.md#filters) are: where a view draws the tree's rows, `data.<tree>.orders` lists the sortings of all its groups, group by group, top down — each group's in its own priority order, as no group's sortings outrank another's —, each property named by its group's name and its own, `c.name`; its groups' nodes have no `orders`.
 
-`controller.<tree>.orders.change(...)` changes them the same way: one order merges into its group's sortings, and an array states the tree's whole list — each group gets the entries on its own properties, and a group none of them names stops being sorted. Each group's list is sent as a group's is.
+`controller.<tree>.orders.change(...)` changes them the same way: one order merges into its group's sortings, and an array states the tree's whole list — each group gets the entries on its own properties, and a group none of them names stops being sorted. The lists of all its groups are sent together, in one request, as its user filters are: its `Promise` is that request's, rejected when the sorting of any group fails.
 
 #### The content of `orders`[​](#orders-content "Direct link to orders-content")
 
