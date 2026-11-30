@@ -856,6 +856,10 @@
 
 - [How-to: Table status](/How-to_Table_status.md): Example 1
 
+## How-to_Time_zones
+
+- [How-to: Time zones](/How-to_Time_zones.md): An application whose users, warehouses or branches are in several time zones works with two kinds of values. A moment, such as when a shipment left the warehouse, is the same for everybody and is stored as ZDATETIME. A local date and time, what the clock of a particular place shows, is stored as DATETIME and denotes a moment only together with a time zone. The conversion between the two and currentDateTime] use the time zone of the [current locale: the user's time zone or, in an action initiated by the system, the server's. The properties of the Time module that take the name of a time zone use that zone instead.
+
 ## How-to_Trees
 
 - [How-to: Trees](/How-to_Trees.md): Example 1
