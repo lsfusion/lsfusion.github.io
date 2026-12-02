@@ -149,7 +149,7 @@ The cell a condition is added on is:
 * where a view draws them, the first column a view includes that the form shows and a condition can be on — a view has no current column —, in its current row;
 * on a tree, the current cell of the platform's tree, or the first column of the [current node](/React_trees_sortings_selection.md#trees)'s group that the form shows and a condition can be on, in that group's current row.
 
-With no `FILTERS(o)` in the design `addFilter` is refused, as the platform has no such button.
+With no `FILTERS(o)` in the design, or with one that has an [HTML template](/HTML_templates.md#form-container-places), `addFilter` is refused, as the platform has no such button.
 
 Inside a [batch](/Form_and_navigator_controllers.md#batch) the commands go with it, as `filters.change` does.
 
@@ -357,7 +357,7 @@ DESIGN items {
 }
 ```
 
-Every member, and what its button shows, is there whatever the design's flags say — `showFilters`, `showViews`, `showCalculateSum`, … are the platform's alone, which draw its own toolbar; a view draws what it wants —, and so is the name each takes on the node: where a view draws the toolbar, no property of the group takes `getSum`, whatever `showCalculateSum` says.
+Every member, and what its button shows, is there whatever the design's flags say — `showFilters`, `showViews`, `showCalculateSum`, … are the platform's alone, which draw its own toolbar; a view draws what it wants —, and so is the name each takes on the node: where a view draws the toolbar, no property of the group takes `getSum` or `getStatistics`, whatever `showCalculateSum` and `showCalculateStatistics` say.
 
 `visible` is not one of these flags: a toolbar the design hides (`visible = FALSE`) is no part of any view — nothing of it on the node, no members, no names taken.
 
@@ -369,6 +369,7 @@ Every member, and what its button shows, is there whatever the design's flags sa
 | `listView`, `listViews` | `listView.change(name)`               | the rows of the platform's table shown in another view type, one of `listViews`: `grid`, `pivot`, and `custom`, `map` or `calendar` where the group has one                                                                                                      | the view type switch                                                   |
 |                         | `getCount()`                          | the number of the group's rows — of the marked ones only, where the user has marked any, as the platform counts them —, as a `Promise` of the server's answer, a request as `getValues` is                                                                       | the count                                                              |
 |                         | `getSum(property)`                    | the sum of a column — over the marked rows only, where the user has marked any, as the platform sums it —, as a `Promise`: a number property of the group, named as a [sorting](/React_trees_sortings_selection.md#orders) names one, not one grouped in columns | the sum, of the current column — a view has none, so the call names it |
+|                         | `getStatistics(property)`             | the [statistics](#column-statistics) of a column over the same rows as the sum, as a `Promise`: a property of the group of any class, named as for `getSum`, not one grouped in columns                                                                          | the statistics, of the current column                                  |
 |                         | `export()`                            | the group's rows exported to Excel, the server's report of them                                                                                                                                                                                                  | the export — which on a pivot exports the pivot                        |
 
 What the buttons act on is the platform's: `filterControlsVisible` shows and hides the PLATFORM's filter controls — its FILTERCONTROLS buttons, its panel's editors and the selectors of the property filters' rows it draws —, and where the platform has none for the group, it stays `false` and its change is refused, saying why. The platform has none for the group — it draws neither the `FILTERS(o)` panel nor `FILTERCONTROLS(o)` nor a property filter's row — in each of these cases:
@@ -384,6 +385,25 @@ The view type switch switches the platform's table: where a view draws the rows,
 A group whose rows a view draws has the default `GRID` list view type. The grid of a group the form gives another (`OBJECTS o = Order PIVOT`, and `MAP`, `CALENDAR`, `CUSTOM`) is drawn by the platform in that view type, and a React container around it places the grid with `<Platform name="GRID(o)"/>`, as it places a grid given `custom = NULL`. A `custom` of the grid itself (`GRID(o) { custom = 'OrderCards'; }`) is the group's `CUSTOM`, and puts the group in the `CUSTOM` view type ([A React component in `CUSTOM`](/React_component_views.md#form-custom)).
 
 The toolbar's `export()`, `update()`, `manual.change()` and `listView.change()` return the `Promise` of their request. Inside a [batch](/Form_and_navigator_controllers.md#batch) the members that ask the server return a rejected `Promise` with the reason. The settings of the platform's table are not there — a dialog of the platform's, over the table it draws. A toolbar placed back with `custom = NULL` keeps them.
+
+#### Column statistics[​](#column-statistics "Direct link to Column statistics")
+
+`getStatistics` answers an object with these fields. A field the property's class has none of is `null`, and so are `mostFrequent`, `mostFrequentCount`, `min`, `max`, `range`, `average`, `median`, `minLength` and `maxLength` where no row has a value:
+
+| field                               | property classes                                | value                                                                                                      |
+| ----------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `rows`                              | all                                             | the number of rows                                                                                         |
+| `filled`                            | all                                             | the number of rows the property has a value in                                                             |
+| `checked`                           | `BOOLEAN`, `TBOOLEAN`                           | the number of rows the property is `TRUE` in                                                               |
+| `distinct`                          | numeric, date and time, string and user classes | the number of distinct values — of a user class, of distinct objects                                       |
+| `mostFrequent`, `mostFrequentCount` | numeric, date and time, string classes          | the value that occurs in the most rows — the least of those, where several do — and the number of its rows |
+| `min`, `max`                        | numeric, date and time, string classes          | the least and the greatest value                                                                           |
+| `range`                             | numeric, date and time classes                  | `max` minus `min` — of a date or a time, in milliseconds                                                   |
+| `average`, `median`                 | numeric classes except `YEAR`                   | the average and the median of the values                                                                   |
+| `negative`                          | numeric classes except `YEAR`                   | the number of values below zero                                                                            |
+| `minLength`, `maxLength`            | string classes of a limited length              | the least and the greatest length of a value, in characters                                                |
+
+`mostFrequent`, `min` and `max` are converted by the property's class, as a property's [value](/React_projection.md#values) is: a string property whose integration SID is `image` gives its string, and a `SELECT` property its value, not its options. The rest are numbers.
 
 ### A tree's toolbar and filter controls[​](#tree-toolbar "Direct link to A tree's toolbar and filter controls")
 
