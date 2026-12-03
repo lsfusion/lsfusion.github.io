@@ -328,6 +328,13 @@ export function Steps({data, controller}) {
 }
 ```
 
+Заголовок вкладки `lines` и заголовок `details` рисует платформа, поэтому представление может и щёлкнуть по ним через [`activateTab` и `collapseContainer`](/ru/Form_and_navigator_controllers.md#form-tabs) контроллера формы, без действий:
+
+```
+<button onClick={() => controller.form.activateTab('lines')}>Строки</button>
+<button onClick={() => controller.form.collapseContainer('details')}>Скрыть детали</button>
+```
+
 ### Своё меню[​](#app-menu "Прямая ссылка на этот заголовок")
 
 Нужно рисовать меню навигатора своим компонентом, а для части элементов оставить кнопку платформы. Для решения используются [окно навигатора](/ru/React_windows.md#navigator-window), [стандартная кнопка](/ru/React_windows.md#standard-button) и [`activate`](/ru/Form_and_navigator_controllers.md#navigator-controller) контроллера навигатора.
@@ -403,8 +410,8 @@ export function FormsBoard({ data, controller }) {
         <div className="board-bar">{data.open.map(name => {
             const e = data.byName[name];
             return <span key={name} className={e.selected ? 'on' : ''}>
-                <a onClick={() => controller.select(name)}><Caption value={e.caption || '...'}/></a>
-                {!e.blocked && <a onClick={() => controller.close(name)}>x</a>}
+                <a onClick={() => controller.activateForm(name)}><Caption value={e.caption || '...'}/></a>
+                {!e.blocked && <a onClick={() => controller.closeForm(name)}>x</a>}
             </span>;
         })}</div>
         {current && <Platform key={current} name={current} className="board-current"/>}
