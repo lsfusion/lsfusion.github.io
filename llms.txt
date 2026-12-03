@@ -616,6 +616,10 @@
 
 - [How-to: Binding properties](/How-to_Binding_properties.md): Example 1
 
+## How-to_Calendar
+
+- [How-to: Calendar](/How-to_Calendar.md): The examples use rooms and their bookings:
+
 ## How-to_CASE_IF_OVERRIDE
 
 - [How-to: CASE/IF/OVERRIDE](/How-to_CASE_IF_OVERRIDE.md): Example 1

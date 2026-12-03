@@ -156,6 +156,7 @@
 - [How-to: ACTIVATE](/How-to_ACTIVATE.md): Пример 1
 - [How-to: Добавление новых шрифтов](/How-to_Adding_New_Fonts.md): Платформа lsFusion гарантированно поддерживает в JasperReports следующие шрифты: DejaVu Sans, DejaVu SansMono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Serif, Noto Sans, Noto Serif.
 - [How-to: Связывание свойств](/How-to_Binding_properties.md): Пример 1
+- [How-to: Календарь](/How-to_Calendar.md): В примерах используются комнаты и их бронирования:
 - [How-to: CASE/IF/OVERRIDE](/How-to_CASE_IF_OVERRIDE.md): Пример 1
 - [How-to: CHANGE](/How-to_CHANGE.md): Пример 1
 - [How-to: Расширение классов](/How-to_Class_extension.md): Классическая схема для отделения связи между классами в отдельный модуль выглядит следующим образом:
