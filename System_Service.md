@@ -56,11 +56,11 @@ These flags switch how database service and recalculation run. Each is a stored 
 
 These parameterless flags reflect the server's [launch parameters](/Launch_parameters.md) and let the logic take into account the mode the server was started in.
 
-| Property         | What it means                                                                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inDevMode[]`    | the server runs in development mode (`-Dlsfusion.server.devmode`)                                                                                                    |
-| `isLightStart[]` | the server was started in light start mode (`-Dlsfusion.server.lightstart`): the [reflection](/System_Reflection.md) synchronization, except for tables, was skipped |
-| `inTestMode[]`   | the server runs in test mode (`-Dlsfusion.server.testmode`)                                                                                                          |
+| Property         | What it means                                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inDevMode[]`    | the server runs in development mode (`-Dlsfusion.server.devmode=true`)                                                                                                    |
+| `isLightStart[]` | the server was started in light start mode (`-Dlsfusion.server.lightstart=true`): the [reflection](/System_Reflection.md) synchronization, except for tables, was skipped |
+| `inTestMode[]`   | the server runs in test mode (`-Dlsfusion.server.testmode=true`)                                                                                                          |
 
 ### Virtual machine and memory[​](#virtual-machine-and-memory "Direct link to Virtual machine and memory")
 
