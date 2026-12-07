@@ -130,7 +130,7 @@
 
 ### Where local events actually run[​](#where-local-events-actually-run "Direct link to Where local events actually run")
 
-1. A local event handler does not run at the moment the data changes. It runs at a point in the [session's life](/Change_sessions.md#events): a form synchronising, a form opening, an `APPLY` starting, a nested session being created, or an explicit `System.executeLocalEvents[]`.
+1. A local event handler does not run at the moment the data changes. It runs at a point in the [session's life](/Change_sessions.md#events) outside an apply transaction: a form synchronising, a form opening (by default), an `APPLY` starting, a nested session being created, or an explicit `System.executeLocalEvents[]`.
 
    Outside an interactive form — an action called from an external system, a scheduler task — the only one of those that normally happens is the apply. So reading a property right after changing the data it depends on returns the value WITHOUT the local handlers applied, unlike a calculated property, which is always current.
 
