@@ -130,7 +130,7 @@
 
 ### Where local events actually run[​](#where-local-events-actually-run "Direct link to Where local events actually run")
 
-1. A local event handler does not run at the moment the data changes. It runs at a point in the session's life: a form synchronising, a form opening, an `APPLY` starting, a nested session being created, or an explicit `System.executeLocalEvents[]`.
+1. A local event handler does not run at the moment the data changes. It runs at a point in the [session's life](/Change_sessions.md#events): a form synchronising, a form opening, an `APPLY` starting, a nested session being created, or an explicit `System.executeLocalEvents[]`.
 
    Outside an interactive form — an action called from an external system, a scheduler task — the only one of those that normally happens is the apply. So reading a property right after changing the data it depends on returns the value WITHOUT the local handlers applied, unlike a calculated property, which is always current.
 
@@ -152,7 +152,7 @@
 
 ## Change sessions (NEWSESSION, APPLY)[​](#change-sessions-newsession-apply "Direct link to Change sessions (NEWSESSION, APPLY)")
 
-1. Before introducing `NEWSESSION`, the assistant MUST decide which session behavior is required. None of the choices below — `NEWSQL` included — applies during an `APPLY` transaction: inside a global event handler or an applied action no session is created at all, the inner action is deferred and runs in the current session, inside the same transaction. The assistant MUST NOT expect an independent commit there. The deferred action runs only after the constraint checks of that pass, so the changes needed to keep a constraint of the same apply from being violated MUST be made by the handler directly, without deferring them through `NEWSESSION`.
+1. Before introducing `NEWSESSION`, the assistant MUST decide which [session behavior](/Change_sessions.md#new) is required. None of the choices below — `NEWSQL` included — applies during an `APPLY` transaction: inside a global event handler or an applied action no session is created at all, the inner action is deferred and runs in the current session, inside the same transaction. The assistant MUST NOT expect an independent commit there. The deferred action runs only after the constraint checks of that pass, so the changes needed to keep a constraint of the same apply from being violated MUST be made by the handler directly, without deferring them through `NEWSESSION`.
 
    * isolated independent unit -> `NEWSESSION`
    * isolated unit that must also see selected local properties from the upper session -> `NEWSESSION NESTED (...)`

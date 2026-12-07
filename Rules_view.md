@@ -23,7 +23,7 @@
 
 3. The assistant MUST NOT use `INPUT` inside actions added directly to a form through `PROPERTIES`, unless that action is used in an `ON CHANGE` handler: a built-in-class value is entered in the editor of the property whose change is being handled, so outside a change handler there is nowhere to render it. The exceptions are file and color values, which are entered through a separate dialog and MAY be requested from any form action.
 
-   To request values from a button instead, the assistant SHOULD either place the input properties on the form itself (data properties, including local ones, in a panel) and read them in the action, or open a dialog form returning the entered values (`DIALOG` with `INPUT`-marked objects).
+   To request values from a button instead, the assistant SHOULD either place the input properties on the form itself (data properties, including [local](/Change_sessions.md#local) ones, in a panel) and read them in the action, or open a dialog form returning the entered values (`DIALOG` with `INPUT`-marked objects).
 
 4. The assistant MUST NOT display internal object identifiers on a form, including through object-valued properties: an object value is displayed as its internal identifier — a number that tells the user nothing.
 
