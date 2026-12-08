@@ -20,7 +20,7 @@ A group of a tree is projected like any other group: what a container has of it 
 
 Each field a row of a tree adds is reserved where the tree's rows are drawn, as `key` is: a property drawn on such a row may not take its name.
 
-`parent` is the key of the row this one hangs under, `null` at the top of the tree; it points into whichever group that parent belongs to (a tree's rows are keyed by the whole path down to them, so the keys of its groups do not collide — short of an object of a STRING class whose value contains `|`). It is written the way a `key` is, so `row.parent === parentRow.key` holds rather than merely looking alike.
+`parent` is the key of the row this one hangs under, `null` at the top of the tree; it points into whichever group that parent belongs to (a tree's rows are keyed by the whole path down to them, so the keys of its groups do not collide). It is written the way a `key` is, so `row.parent === parentRow.key` holds rather than merely looking alike.
 
 Rows arrive under a loaded parent, so the parent a row names is usually there — until something excludes it: a filter on an upper group excludes the parent row while its children stay (the server keeps sending them), and from then on `parent` can name a row this client does not have. So a view that indexes rows by key must decide what to do with a row whose parent it cannot find, rather than assume the lookup succeeded.
 
