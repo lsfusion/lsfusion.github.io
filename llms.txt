@@ -342,7 +342,7 @@
 
 ## CSS_view_styles
 
-- [Styles of platform views](/CSS_view_styles.md): An application's CSS styles the HTML elements that the web client draws for forms, navigator elements, and windows. Selectors can use classes supplied by the application or attributes set by the web client.
+- [CSS styles of platform views](/CSS_view_styles.md): An application's CSS styles the HTML elements that the web client draws for forms, navigator elements, and windows. Selectors can use classes supplied by the application or attributes set by the web client.
 
 ## Custom_formula_FORMULA
 

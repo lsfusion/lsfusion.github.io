@@ -10,7 +10,7 @@
 
 Цель вызова — Java-класс, унаследованный от `InternalAction`. При каждом вызове выполняется его метод `executeInternal`.
 
-Оператор `INTERNAL` определяет классы параметров действия и то, допускаются ли аргументы со значением `NULL`. По умолчанию действие отклоняет такие аргументы.
+Оператор `INTERNAL` определяет классы параметров действия. По умолчанию действие отклоняет аргументы со значением `NULL`. Их можно разрешить опцией `NULL` оператора или в самом классе Java.
 
 Через параметр `context` код на Java получает доступ к платформе, в том числе к текущей [сессии изменений](/ru/Change_sessions.md), значениям параметров и среде выполнения действия. Чтобы вернуть результаты, код на Java записывает значения непосредственно в свойства lsFusion в текущей сессии изменений. Эти изменения применяются атомарно со всеми зависимыми [событиями](/ru/Events.md), [ограничениями](/ru/Constraints.md), [агрегациями](/ru/Aggregations.md) и [материализациями](/ru/Materializations.md).
 
@@ -82,7 +82,6 @@ import lsfusion.server.logics.property.classes.ClassPropertyInterface;
 import lsfusion.server.physics.dev.integration.internal.to.InternalAction;
 
 import java.sql.SQLException;
-import java.util.Iterator;
 
 public class SyncUserLoginAction extends InternalAction {
 
@@ -99,8 +98,7 @@ public class SyncUserLoginAction extends InternalAction {
         this.login = findProperty("login[CustomUser]");
         this.relogin = findAction("relogin[CustomUser]");
 
-        Iterator<ClassPropertyInterface> i = interfaces.iterator();
-        userInterface = i.next();
+        userInterface = getParamInterface(0);
     }
 
     @Override

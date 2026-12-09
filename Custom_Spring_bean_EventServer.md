@@ -95,11 +95,11 @@ Inside the bean's methods, properties and actions are accessed through a `DataSe
 
 ```
 BusinessLogics BL = getLogicsInstance().getBusinessLogics();
-LP<?> someProperty = BL.findProperty("name[Class]");
-LA<?> someAction = BL.findAction("name[Class]");
+LP<?> someProperty = BL.findProperty("MyModule.name[MyModule.Class]");
+LA<?> someAction = BL.findAction("MyModule.name[MyModule.Class]");
 ExecutionStack stack = getStack();
 
-DataObject keyObject = new DataObject(keyValue, (ConcreteCustomClass) BL.findClass("Class"));
+DataObject keyObject = new DataObject(keyValue, (ConcreteCustomClass) BL.findClass("MyModule.Class"));
 
 try (DataSession session = createSession()) {
     Object value = someProperty.read(session, keyObject);

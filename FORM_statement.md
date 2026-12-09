@@ -204,7 +204,7 @@ The `FORM` statement declares a new form and adds it to the current [module](/Mo
 
 * `REPORT propertyExpression`
 
-  Specifying the property whose value will be used as the name of the [report](/Print_view.md) file for [an empty](/Static_view.md#empty) group. You can use the names of already declared objects on the form as parameters. It is assumed that the values of these objects will be [passed](/Open_form.md) when the form is opened [in the print view](/In_a_print_view_PRINT.md) (if it doesn't happen, they will be considered equal to `NULL`).
+  Specifies a property whose value is the [template](/Report_design.md#template) file name or the template file itself for the [report](/Print_view.md) of [an empty](/Static_view.md#empty) group. You can use the names of already declared objects on the form as parameters. It is assumed that the values of these objects will be [passed](/Open_form.md) when the form is opened [in the print view](/In_a_print_view_PRINT.md) (if it doesn't happen, they will be considered equal to `NULL`).
 
   * `propertyExpression`
 
@@ -212,7 +212,7 @@ The `FORM` statement declares a new form and adds it to the current [module](/Mo
 
 * `REPORTS reportPath1, ..., reportPathN`
 
-  Specifying the properties whose values will be used as the names of the report files for the object groups of the form. The keyword `REPORTFILES` can be used as a synonym of `REPORTS`. A template given this way is used only together with the templates of all the other reports of the form (see [report design](/Report_design.md#template)).
+  Specifies properties whose values are the template file name or the template file itself for the respective object groups of the form. The keyword `REPORTFILES` can be used as a synonym of `REPORTS`. A template given this way is used only together with the templates of all the other reports of the form (see [report design](/Report_design.md#template)).
 
   * `TOP`
 
