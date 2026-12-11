@@ -616,6 +616,10 @@
 
 - [How-to: Binding properties](/How-to_Binding_properties.md): Example 1
 
+## How-to_Bulk_creation
+
+- [How-to: Bulk creation of objects](/How-to_Bulk_creation.md): Generating test or demo data, migrating data and importing it often mean creating many objects and filling their properties the number of queries it sends to the database then hardly depends on the number of objects. A loop that creates and fills objects can create them for all the iterations at once and execute the same way each part of its body that does not depend on the other parts (see execution at once). The examples below show loops that are executed this way.
+
 ## How-to_Calendar
 
 - [How-to: Calendar](/How-to_Calendar.md): The examples use rooms and their bookings:

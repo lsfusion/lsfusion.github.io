@@ -20,11 +20,11 @@ NEW [alias =] className [AUTOSET] action
 
 ### Description[​](#description "Direct link to Description")
 
-In the *bulk* form, an object is created for every set of arguments where `whereExpr` is not `NULL`. The `WHERE` block introduces local parameters used to iterate. These parameters correspond to objects being iterated and are not parameters of the created action. If `TO` is specified, the created object is written into the [data property](/Data_properties_DATA.md) `propertyId` at the arguments `prm1, ..., prmN` on each row. If `TO` is omitted, the created object is not written anywhere.
+In the *bulk* form, an object is created for every set of arguments where `whereExpr` is not `NULL`. The `WHERE` block introduces local parameters used to iterate. These parameters correspond to objects being iterated and are not parameters of the created action. If `TO` is specified, the created object is written into the [data property](/Data_properties_DATA.md) `propertyId` at the arguments `prm1, ..., prmN` on each row. The created objects can then be filled by a [`FOR` operator](/FOR_operator.md) over this property, such as `FOR Sku s = addedSkus(i)` in the example below: the loop declares its own parameters for the arguments of the property and iterates all the values of the property, in the example only the objects created by this operator. The parts of the loop body are executed for all of them at once where the [loop](/Loop_FOR.md#atonce) abstraction allows it. If `TO` is omitted, the created object is not written anywhere.
 
-In the *block* form, exactly one object is created. The action that follows the operator reads the new object through the local name `alias` (or the default name `added` if `alias` is omitted). The `AUTOSET` clause optionally enables auto-filling of parent links from the form context.
+In the *block* form, exactly one object is created. The action that follows the operator reads the new object through the local name `alias` (or the default name `added` if `alias` is omitted). The `AUTOSET` clause optionally enables auto-filling of parent links from the form context. In the main action of a `FOR` loop, the block form is executed for all the object collections of the loop at once where the loop abstraction allows it, and with `AUTOSET` once per collection.
 
-To create one object per iteration of a loop, use the `NEW` option of the [`FOR` operator](/FOR_operator.md): unlike the bulk form, the loop body has read access to each new object via the loop's local alias.
+To create one object per iteration of a loop, use the `NEW` option of the `FOR` operator: unlike the bulk form, the loop body has read access to each new object via the loop's local alias. Such a loop also creates the objects for all iterations at once where the loop abstraction allows it.
 
 ### Parameters[​](#parameters "Direct link to Parameters")
 
@@ -59,13 +59,14 @@ To create one object per iteration of a loop, use the `NEW` option of the [`FOR`
 ### Examples[​](#examples "Direct link to Examples")
 
 ```
-// bulk form: create three Sku objects and write each one into addedSkus(i)
+// bulk form: create three Sku objects and write each one into addedSkus(i).
+// The loop then fills them, executing each assignment for all of them at once, and reads i in its body
 newSkus ()  {
     LOCAL addedSkus = Sku (INTEGER);
     NEW Sku WHERE iterate(i, 1, 3) TO addedSkus(i);
     FOR Sku s = addedSkus(i) DO {
-        id(s) <- 425;
-        name(s) <- 'New Sku';
+        id(s) <- 425 + i;
+        name(s) <- 'New Sku ' + i;
     }
 }
 

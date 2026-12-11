@@ -5,7 +5,7 @@
 ### Синтаксис[​](#синтаксис "Прямая ссылка на этот заголовок")
 
 ```
-WHEN eventClause eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLINE [(param1, ..., paramN)]] [INLINE] DO eventAction;
+WHEN eventClause eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLINE [([param1, ..., paramN])]] [INLINE] DO eventAction;
 ```
 
 ### Описание[​](#описание "Прямая ссылка на этот заголовок")
@@ -14,12 +14,14 @@ WHEN eventClause eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLINE 
 
 Также с помощью блока `ORDER` можно установить порядок, в котором будет вызываться обработчик для наборов объектов, для которых выполнилось условие простого события.
 
+Если в условии объявлены локальные параметры, обработчик выполняется как основное действие [цикла](/ru/Loop_FOR.md#atonce) по этим наборам объектов: где это возможно, его части выполняются сразу для всех них.
+
 к сведению
 
 Использование инструкции `WHEN` во многом аналогично следующей инструкции:
 
 ```
-ON eventClause FOR eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLINE [(param1, ..., paramN)]] [INLINE] DO eventAction;
+ON eventClause FOR eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLINE [([param1, ..., paramN])]] [INLINE] DO eventAction;
 ```
 
 но при этом имеет [ряд преимуществ](/ru/Simple_event.md).
@@ -48,7 +50,7 @@ ON eventClause FOR eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLIN
 
 * `NOINLINE`
 
-  Ключевое слово. Как в [операторе `FOR`](/ru/FOR_operator.md): обработчик выполняется по одному разу для каждого набора объектов, а не его присваивания сразу для всех наборов объектов.
+  Ключевое слово. Как в [операторе `FOR`](/ru/FOR_operator.md): обработчик выполняется по одному разу для каждого набора объектов, а не его части сразу для всех наборов объектов.
 
 * `param1, ..., paramN`
 
@@ -56,7 +58,7 @@ ON eventClause FOR eventExpr [ORDER [DESC] orderExpr1, ..., orderExprN] [NOINLIN
 
 * `INLINE`
 
-  Ключевое слово. Как в операторе `FOR`: условие независимости присваиваний обработчика друг от друга не проверяется.
+  Ключевое слово. Как в операторе `FOR`: условие независимости частей обработчика друг от друга и от самих себя не проверяется.
 
 ### Примеры[​](#примеры "Прямая ссылка на этот заголовок")
 
@@ -76,4 +78,12 @@ discount = DATA NUMERIC[6,2] (OrderDetail);
 
 WHEN LOCAL CHANGED(customer(Order o)) AND name(customer(o)) = 'Best customer' DO
     discount(OrderDetail d) <- 50 WHERE order(d) = o;
+
+defaultPrice = DATA NUMERIC[14,2] (Sku);
+price = DATA NUMERIC[14,2] (Sku);
+
+// обработчик читает изменяемое им свойство price(s), поэтому без INLINE выполнялся бы по одному разу для каждого Sku.
+// INLINE выполняет его сразу для всех Sku, и это безопасно: каждый Sku читает только свою цену
+WHEN CHANGED(defaultPrice(Sku s)) INLINE DO
+    price(s) <- OVERRIDE defaultPrice(s), price(s);
 ```
