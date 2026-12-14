@@ -28,14 +28,14 @@ The editor function, like the display function, is registered as a function that
 
 The editor controller provides:
 
-| method                           | what it does                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `commit([value])`                | commit the edit: the passed value or, with no argument, the current one (from `getValue` or the input) |
-| `cancel()`                       | cancel the edit                                                                                        |
-| `setDeferredCommitOnBlur(true)`  | defer the commit on focus loss — for picking from a suggestion list rendered outside `element`         |
-| `setDeferredCommitOnBlur(false)` | when the editor commits on focus loss, process the commit immediately (the default)                    |
-| `getColorThemeName()`            | the current color theme name                                                                           |
-| `form`                           | the [form controller](/Form_and_navigator_controllers.md)                                              |
+| method                           | what it does                                                                                                                                                                              |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commit([value])`                | commit the edit: the passed value or, with no argument, the current one (from `getValue` or the input). A passed value the input type refuses throws at the call, and the edit stays open |
+| `cancel()`                       | cancel the edit                                                                                                                                                                           |
+| `setDeferredCommitOnBlur(true)`  | defer the commit on focus loss — for picking from a suggestion list rendered outside `element`                                                                                            |
+| `setDeferredCommitOnBlur(false)` | when the editor commits on focus loss, process the commit immediately (the default)                                                                                                       |
+| `getColorThemeName()`            | the current color theme name                                                                                                                                                              |
+| `form`                           | the [form controller](/Form_and_navigator_controllers.md)                                                                                                                                 |
 
 The committed value uses the property's ordinary change mechanism — the same way as a value entered by the standard editor.
 
