@@ -145,7 +145,7 @@ A view that draws the rows of a group not in a tree selects rows and columns as 
 
 The selected rows are a range the server keeps, in the group's current order ([selection](/Selection_SELECT.md)), so the range also holds rows the view has not read. A row in the range has `selected` in `list`; a `change` to a row changes the range on the rows of `list` at once, before the server answers — unless `'extend'` runs it on from a current row `list` does not have, which the answer brings.
 
-The columns are the list properties the view draws in its rows, except actions, in the order of `properties`. The entry of a column — the one its caption is in — has `current`, whether the column is the current one, and `selected`, whether the range of selected columns holds it. A cell is selected where its row and its column are.
+The columns are the list properties and actions the view draws in its rows, in the order of `properties`: an action's column can be the current one and is in a range of columns, as in the platform's table, so the keyboard of the view reaches a button in a row. The entry of a column — the one its caption is in — has `current`, whether the column is the current one, and `selected`, whether the range of selected columns holds it. A cell is selected where its row and its column are.
 
 The members that change the selection are on the group's member where its rows are drawn, and only there:
 
@@ -202,16 +202,18 @@ Where the platform's table draws the rows, the same calls change the table's own
 
 ### Clipboard[​](#clipboard "Direct link to Clipboard")
 
-A view that draws the rows of a group not in a tree [copies and pastes](/Interactive_view.md#clipboard) the [selected](#selection) cells by two more members in the same place:
+A view that draws the rows of a group not in a tree has two more members in the same place for [copying and pasting](/Interactive_view.md#clipboard).
 
-| Member        | What it does                                                                     |
-| ------------- | -------------------------------------------------------------------------------- |
-| `copy()`      | Returns the `Promise` of the text of the selected cells                          |
-| `paste(text)` | Pastes the text into the selected cells and returns the `Promise` of its request |
+| Member        | What it does                                             |
+| ------------- | -------------------------------------------------------- |
+| `copy()`      | Returns the `Promise` of the text of the selected cells  |
+| `paste(text)` | Pastes the text and returns the `Promise` of its request |
 
 `copy` uses the platform table's value formatting: the value's type and the property's format. For a current row copied without a server request, a cell's own format takes precedence when supplied. Selected rows read from the server use the property's format. `paste` accepts this tab- and line-separated text, including text copied from the platform's table or a spreadsheet.
 
-While no row of `list` is `selected`, the row is the current one, and while no column is selected, the column is the current one. `copy` returns the text of the current row without a request to the server. With no current row in `list` nothing is pasted, and with no column `copy` returns an empty text. `paste('')` does nothing.
+A single value fills the [selected](#selection) cells. A table of values is pasted from the current cell to the right and down, through the columns of properties, skipping those of actions; while the current column is an action's, a table is not pasted at all.
+
+While no row of `list` is `selected`, the row is the current one, and while no column is selected, the column is the current one. An action's column holds no cells to copy or paste: an action has no value. `copy` returns the text of the current row without a request to the server. With no current row in `list` nothing is pasted, and with no column `copy` returns an empty text. `paste('')` does nothing.
 
 `copy` and `paste` are calls of their own. A [batch](/Form_and_navigator_controllers.md#batch) does not include them, and inside one they are refused. `paste` does not ask, so a view that needs the question asks it itself.
 
