@@ -48,7 +48,7 @@ Two parameters bound the work of the report generator itself, so that a runaway 
 
 ### Language[​](#language "Direct link to Language")
 
-All of the above options, as well as defining the form structure, can be done using the [`FORM` statement](/FORM_statement.md).
+The [`FORM` statement](/FORM_statement.md) declares the form’s structure and can specify templates for the top report and its subreports.
 
 ### Open form[​](#open-form "Direct link to Open form")
 

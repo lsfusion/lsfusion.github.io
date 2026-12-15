@@ -93,7 +93,7 @@ NAVIGATOR {
 The key points:
 
 * `CUSTOM 'itemBoard'` — the object group is drawn by the JS function *itemBoard* instead of a table; `PAGESIZE 0` makes the component receive all objects rather than the first page.
-* `CUSTOMS` lists what this form's controller may call without `@@api`: `exec` needs an action entry, `change` a property entry. The parameter classes are specified explicitly (empty brackets for no parameters), so each entry keeps pointing at the same action or property when an overload appears later.
+* In [`CUSTOMS`](/FORM_statement.md#customs) we give the [calls from the board](/Form_and_navigator_controllers.md#access) explicit signatures, including `discount[]` without parameters, so that adding overloads later will not change what the board calls.
 * `FILTERS NOT archived(i)` — the reaction to `change('archived', …)` is visible at once: the card disappears.
 
 ### The component[​](#the-component "Direct link to The component")
@@ -220,6 +220,4 @@ On the form the calls run in the form's session: the cart line and the "hidden" 
 
 ### The gate[​](#the-gate "Direct link to The gate")
 
-`CUSTOMS` opens the listed entries to the controller of this form only, and it does not restrict the argument values the component passes, so every listed entry must stay safe for an arbitrary id and arbitrary values ([Access checks](/Form_and_navigator_controllers.md#access)). The `edit` double-click needs no entry: an action drawn on the form is executed through the form-edit channel (`changeProperty`), which is not gated — but which also takes no extra arguments, only the target row. As soon as an argument that is not on the form is needed — a quantity, a percentage, an array — that is `exec` plus an entry in `CUSTOMS`.
-
-Prefer `CUSTOMS` over `@@api` for a call a custom view needs. Mark something `@@api` only when it is genuinely part of the external HTTP API.
+Double-clicking a card runs the form's `edit` action for that row through [`changeProperty`](/Render_functions.md#property-changes). For the [server calls](/Form_and_navigator_controllers.md#access) we list `addToCart`, `preview` and `addSet` in `CUSTOMS` and use `exec` to pass the quantity, the percentage or the array respectively.

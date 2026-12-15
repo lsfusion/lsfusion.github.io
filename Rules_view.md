@@ -102,13 +102,13 @@
 
    In a panel, the assistant MUST give a `TEXT`, `RICHTEXT` or `HTMLTEXT` property an explicit value cell size and the caption above the value (`captionVertical = TRUE`): by default it is a four-line box that does not grow with its content, and a caption on the left takes width away from it. Editable text gets a height suited to its expected length, in lines (`charHeight`) or pixels (`valueHeight`), with an extension coefficient (`PROPERTY(comment(t)) { fill = 1; charHeight = 10; captionVertical = TRUE; }`), rendered HTML and read-only text get the height of their content (`valueHeight = -1`, in the web client).
 
-8. To display data, the assistant MUST first consider the standard object group view types: the table, the pivot table with its charts (`PIVOT`), the calendar (`CALENDAR`), the map (`MAP`). A custom view — the `CUSTOM` option of a property or of an object group, a `DESIGN` container with the `custom` attribute — is used when something beyond them is needed, and is governed by the `custom` rules (`lsfusion_get_guidance(rules='custom')`), which the assistant MUST read before creating one.
+8. To display data, the assistant MUST first consider the standard object group view types: the table, the pivot table with its charts (`PIVOT`), the calendar (`CALENDAR`), the map (`MAP`). When these are insufficient, use a [custom view](/Custom_views.md#kinds). Before creating one the assistant MUST read the `custom` rules (`lsfusion_get_guidance(rules='custom')`).
 
 9. `FALSE` is valid in the logical attributes of a `DESIGN` block — `defaultComponent`, `activated` and the like — because their values are literals, not expressions. The core rule that bans `FALSE` covers expressions only, and MUST NOT be applied here by rewriting it as `NULL`.
 
 10. In `DESIGN`, the assistant MUST use the property's name on the form in `PROPERTY(...)`, following form rule 2: `PROPERTY(number(o))` after `PROPERTIES(o) number`, `PROPERTY(total())` after `PROPERTIES() total`, and `PROPERTY(number)` only after the name was assigned explicitly, `PROPERTIES(o) number = number`. A bare name without such an assignment is reported as `property 'number' is not found` although the property is on the form.
 
-11. For data a form has to keep current — quotes, a queue, a monitor — the assistant MUST use the form's `SCHEDULE` event: `EVENTS ON SCHEDULE PERIOD n formRefresh()`. It goes as an asynchronous request and runs only while the form is shown on screen. `formRefresh[]` re-reads the whole form on every run, so such a form is kept small: there is no refresh of one object group — `forceUpdate[STRING]` only applies the pending update of a group in manual update mode. A custom component MUST NOT poll the server with a timer of its own — see the `custom` rules.
+11. To keep quotes, a queue or a monitor current, the assistant MUST use the form's [`SCHEDULE` event](/React_form_behavior.md#live-data) (`EVENTS ON SCHEDULE PERIOD n formRefresh()`). The event runs asynchronously only while the form is visible, and `formRefresh[]` rereads the whole form each time. Keep the form small and choose the period according to how often the data needs updating.
 
 ## Navigator[​](#navigator "Direct link to Navigator")
 
@@ -118,11 +118,7 @@
 
 1. Before designing or editing JRXML report templates, or reasoning about report structure or template naming, the assistant MUST retrieve [`Report_design`](/Report_design.md) for report hierarchy, template naming, and fallback, and [`JRXML_report_templates`](/JRXML_report_templates.md) for field and parameter declarations and template markup. It MUST NOT rely on these rules as a template-format or layout reference.
 
-2. When a form has no object groups independent of each other (all groups form a single dependency chain), only ONE jrxml template is created by default, named by the form's canonical name (namespace + form name, each `.` replaced by `_`) WITHOUT a postfix — a group's only child is merged into it.
-
-   The merge is what produces the single template, so it is also what the developer can switch off: the `SUBREPORT` option on a child object group keeps that group out of its parent, and it then needs a template of its own with the `_<group>` postfix. The assistant MUST therefore read the object blocks of the form, not just its dependency shape: a linear chain with a `SUBREPORT` in it needs more than one template, and a missing one causes the platform to discard all the templates it found (rule 3).
-
-3. With default names, the assistant MUST name the top report by the canonical form name without a postfix and each subreport by the canonical form name plus the `_<group>` postfix of its first non-empty object group. If even one template is missing, the platform falls back to a fully automatic design for the WHOLE form. If it found some templates, it writes a warning naming the missing template to the server log. If it found none, the fallback is silent.
+2. For a custom design, the assistant MUST check the form’s [report hierarchy](/Print_view.md#buildhierarchy), including `SUBREPORT` in the object blocks and groups named in `REPORTS`, even for a single chain of dependencies. It MUST verify that the [set of templates](/Report_design.md#template) includes a correctly named or explicitly supplied template for the top report and every subreport: one template missing makes the platform ignore all the templates it found and build the automatic design for the whole form.
 
 ## Internationalization[​](#internationalization "Direct link to Internationalization")
 

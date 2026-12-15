@@ -68,7 +68,7 @@ lsfusion.interop.server.RmiServerInterface
 * `findClass(localName)` → `ValueClass` (более общий тип, чем у `BusinessLogics.findClass`; включает встроенные классы — для пользовательских требуется приведение к `ConcreteCustomClass`).
 * `findGroup(localName)` → `Group` / `findForm(localName)` → `FormEntity`
 
-### Свойства и действия[​](#свойства-и-действия "Прямая ссылка на этот заголовок")
+### Свойства и действия[​](#properties-and-actions "Прямая ссылка на этот заголовок")
 
 `LP<?>` — Java-обёртка над [свойством](/ru/Properties.md).
 
@@ -92,7 +92,7 @@ lsfusion.interop.server.RmiServerInterface
 
 `DataObject(Object value, ConcreteClass cls)` — конструктор не-`NULL`-параметра с явным указанием класса (нужен, например, для дат и пользовательских классов). Ни `BusinessLogics.findClass(name)` (возвращает `CustomClass`), ни `LM.findClass(name)` (возвращает `ValueClass`) не дают `ConcreteClass` напрямую — для пользовательского класса требуется приведение к `ConcreteCustomClass`: `new DataObject(userId, (ConcreteCustomClass) BL.findClass("Authentication.CustomUser"))`. Для встроенных классов используется их `instance`: `new DataObject(LocalDate.of(...), DateClass.instance)`. Для нескольких встроенных скалярных типов есть convenience-перегрузки без второго аргумента: `String`, `Integer`, `Long`, `Boolean`, `Double`.
 
-### Сессия изменений[​](#сессия-изменений "Прямая ссылка на этот заголовок")
+### Сессия изменений[​](#change-session "Прямая ссылка на этот заголовок")
 
 `DataSession` — [сессия изменений](/ru/Change_sessions.md), накапливает изменения до явного применения. Открывается через `EventServer.createSession()` или `dbManager.createSession()`. Реализует `AutoCloseable` — корректно использовать в `try`-with-resources, неприменённая сессия откатывается.
 
@@ -106,12 +106,12 @@ lsfusion.interop.server.RmiServerInterface
 
 Конструктор действия должен быть объявлен с модификатором `public`. Тип его первого параметра должен в точности совпадать с классом объекта модуля, в котором действие объявлено через `INTERNAL`. Обычно это `ScriptingLogicsModule`. Если у модуля есть собственный подкласс на Java, указывается этот подкласс. Для действия без параметров платформа сначала ищет конструктор, который принимает только модуль. Если такого конструктора нет или у действия есть параметры, платформа ищет конструктор, который принимает модуль и массив `ValueClass[]`.
 
-* `protected abstract void executeInternal(ExecutionContext<ClassPropertyInterface> context) throws SQLException, SQLHandledException` — реализуйте этот метод, чтобы код на Java выполнялся при каждом вызове.
+* `protected abstract void executeInternal(ExecutionContext<ClassPropertyInterface> context) throws SQLException, SQLHandledException` — реализуйте действие на Java в этом методе.
 * `findProperty(name)` / `findAction(name)` / `findClass(name)` / `findGroup(name)` / `findForm(name)` — резолвинг через `LM`.
-* `getParam(int i, context)` → `Object` — позиционный доступ к значению параметра.
+* `getParam(int i, context)` → `Object` — значение параметра с индексом `i`. Нумерация начинается с нуля.
 * `getParamValue(int i, context)` → `ObjectValue` — позиционный `ObjectValue`-доступ.
 * `getParamInterface(int i)` → `ClassPropertyInterface` — позиционный интерфейс параметра.
-* `allowNulls()` — переопределить и вернуть `true`, чтобы действие принимало `NULL`-аргументы (по умолчанию `false`).
+* `allowNulls()` — по умолчанию возвращает `false`. Если переопределить метод так, чтобы он возвращал `true`, действие выполняется с аргументами со значением `NULL` даже без [опции `NULL`](/ru/INTERNAL_operator.md#null).
 * Поле `interfaces` — неупорядоченное множество интерфейсов `ClassPropertyInterface` действия. Чтобы получить интерфейс параметра по его позиции, используйте `getParamInterface(i)`, а чтобы получить все интерфейсы в порядке параметров — `getOrderInterfaces()`.
 
 ### `ExecutionContext`[​](#executioncontext "Прямая ссылка на этот заголовок")
@@ -120,7 +120,7 @@ lsfusion.interop.server.RmiServerInterface
 
 * `getKeyObject(P key)` → `Object` — исходное значение, может быть `null`
 * `getKeyValue(P key)` → `ObjectValue` — `DataObject` или `NullValue`
-* `getDataKeyValue(P key)` → `DataObject` — для действий, которые отклоняют аргументы со значением `NULL`
+* `getDataKeyValue(P key)` → `DataObject` — для действий, которые не выполняются, если хотя бы один аргумент равен `NULL`
 * `getBL()` → `BusinessLogics`
 * `getSession()` → текущая `DataSession`
 * `boolean apply() throws SQLException, SQLHandledException` — применить изменения текущей сессии и вернуть признак успешного применения
@@ -130,7 +130,7 @@ lsfusion.interop.server.RmiServerInterface
 * `delayUserInteraction(ClientAction)` — отложенное клиентское действие (выполнится после завершения текущего стека)
 * `requestUserInteraction(ClientAction)` → `Object` — синхронное клиентское действие с ожиданием результата (например, диалог подтверждения)
 
-### Иерархия `EventServer`[​](#иерархия-eventserver "Прямая ссылка на этот заголовок")
+### Иерархия `EventServer`[​](#eventserver-hierarchy "Прямая ссылка на этот заголовок")
 
 `LifecycleAdapter implements LifecycleListener` — базовый класс с lifecycle-хуками:
 
@@ -139,14 +139,14 @@ lsfusion.interop.server.RmiServerInterface
 
 `EventServer extends LifecycleAdapter` (abstract) — основа для Spring bean-ов.
 
-* `getEventName()` (abstract) — имя для логирования; **должен возвращать константу** (вызывается из field-initializer-а до DI и конструктора подкласса).
+* `getEventName()` (абстрактный метод) — имя для записи в журнал. Метод **должен возвращать константу**, обычно строковый литерал. Он вызывается при инициализации поля `EventServer` ещё до инициализации полей подкласса, выполнения тела его конструктора и внедрения зависимостей через Spring.
 * `getLogicsInstance()` (abstract) — `LogicsInstance` для bean-а.
 * `createSession()` → `DataSession` через `getLogicsInstance().getDbManager()`.
 * `getTopStack()` → top-level `NewThreadExecutionStack` (один экземпляр на bean).
 
 `MonitorServer extends EventServer` — `getStack()` через `ThreadLocalContext.assureMonitor(this)`. Для большинства Spring bean-компонентов.
 
-`RmiServer extends EventServer` — `getStack()` через `ThreadLocalContext.assureRmi(this)`. Для bean-ов, экспортируемых через RMI. Remote-интерфейс должен наследоваться от `lsfusion.interop.server.RmiServerInterface`.
+`RmiServer extends EventServer` — `getStack()` через `ThreadLocalContext.assureRmi(this)`. Используется для компонентов, [экспортируемых по RMI](#rmi-export).
 
 ### Потоки[​](#потоки "Прямая ссылка на этот заголовок")
 
@@ -161,7 +161,7 @@ lsfusion.interop.server.RmiServerInterface
 * `aspectBeforeMonitorHTTP(MonitorServer)` / `aspectAfterMonitorHTTP(MonitorServer)` — обрамить блок monitor-контекстом (`MyServer.this` внутри anonymous class).
 * `assureRmi(RmiServer)` — защитный вызов в remote-методах (обычно избыточен, RMI-аспект устанавливает контекст автоматически).
 
-### Правильная работа с потоками[​](#правильная-работа-с-потоками "Прямая ссылка на этот заголовок")
+### Правильная работа с потоками[​](#working-with-threads-correctly "Прямая ссылка на этот заголовок")
 
 Каждый поток, который собирается обращаться к lsFusion-системе через `getStack()`, `LP.read`/`LP.change`, `LA.execute`, `createSession()`, должен находиться в нужном *thread-контексте* — `ThreadLocal`-маркере, который ставит платформа: *monitor* для `MonitorServer`-bean-ов, *RMI* для `RmiServer`, *lifecycle* для платформенных init-фаз. Без него `getStack()` упадёт на assertion-е, а сессия может оказаться в состоянии без environment-а.
 
@@ -189,7 +189,7 @@ try {
 
 **Передача работы на другой поток.** `ExecutionContext` привязан к породившему его потоку (его `stack`, `getSession()`, активные aspect-ы) — нельзя просто передать `context` в `executor.submit(...)` и продолжить там работу. Корректные паттерны:
 
-* В lsFusion-коде — оператор `NEWTHREAD action` / `NEWEXECUTOR { NEWTHREAD action; } CLIENT conn NOWAIT` / `NEWTHREAD action SCHEDULE PERIOD ms` (см. `NewThreadAction`). Платформа сама создаёт notification, доставляет на нужный navigator или scheduler-pool, на новом потоке через `context.override(env, stack, asyncResult)` строит свежий `ExecutionContext`.
+* В коде lsFusion [`NEWTHREAD`](/ru/NEWTHREAD_operator.md) запускает действие в другом потоке, а [`NEWEXECUTOR`](/ru/NEWEXECUTOR_operator.md) позволяет выбрать службу выполнения. Платформа создаёт для нового потока свой `ExecutionContext`.
 * В Java-коде — `context.override(stack)` / `context.override(env, stack, ...)` для смены stack-а в рамках того же потока, и `RemoteNavigator.pushNotification(Notification)` для доставки работы на конкретный navigator на его собственном thread-context-е.
 
 **Антипаттерны:**
@@ -225,12 +225,12 @@ private void handleMessage(byte[] body) {
 
 Каждая задача — своя `DataSession` (не разделять между задачами). Исключения внутри submit-нутой задачи всегда ловить и логировать. В `scheduleAtFixedRate` пропущенное исключение **подавит дальнейшие запуски**, в обычном `submit` оно потеряется молча.
 
-### RMI-экспорт[​](#rmi-экспорт "Прямая ссылка на этот заголовок")
+### RMI-экспорт[​](#rmi-export "Прямая ссылка на этот заголовок")
 
 `RmiManager` (получается через `getLogicsInstance().getRmiManager()`):
 
-* `bindAndExport(String name, Remote remote)` — экспорт + регистрация в RMI-registry под именем `<exportName>/<name>`
-* `unbindAndUnexport(String name, Remote remote)` — обратная операция
+* `bindAndExport(String name, Remote remote)` — экспортирует объект и регистрирует его под именем `<exportName>/<name>`, по которому клиент находит сервис в реестре RMI. `exportName` задаётся в настройках `rmiManager`, а `name` — идентификатор сервиса, например `"EquipmentServer"`.
+* `unbindAndUnexport(String name, Remote remote)` — удаляет запись из реестра и прекращает экспорт объекта.
 * `export(Remote)` / `unexport(Remote)` / `bind(name, Remote)` / `unbind(name)` — низкоуровневые
 
 Remote-интерфейс наследуется от `lsfusion.interop.server.RmiServerInterface`. Remote-методы объявляют `throws RemoteException`.

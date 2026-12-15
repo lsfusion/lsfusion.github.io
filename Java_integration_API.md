@@ -106,12 +106,12 @@ In `executeInternal`, arguments of user-defined classes are passed directly as `
 
 The action's constructor must be public. Its first parameter must have the exact runtime class of the module that declares the action with `INTERNAL`. This is usually `ScriptingLogicsModule`. If the module has its own Java subclass, use that subclass. For an action with no parameters, the platform first looks for a constructor taking just the module. If that constructor is absent or the action has parameters, the platform looks for a constructor taking the module and a `ValueClass[]`.
 
-* `protected abstract void executeInternal(ExecutionContext<ClassPropertyInterface> context) throws SQLException, SQLHandledException` — implement this method to run the Java code on each call.
+* `protected abstract void executeInternal(ExecutionContext<ClassPropertyInterface> context) throws SQLException, SQLHandledException` — implement the Java action in this method.
 * `findProperty(name)` / `findAction(name)` / `findClass(name)` / `findGroup(name)` / `findForm(name)` — resolution through `LM`.
-* `getParam(int i, context)` → `Object` — positional parameter value.
+* `getParam(int i, context)` → `Object` — parameter value at zero-based index `i`.
 * `getParamValue(int i, context)` → `ObjectValue` — positional `ObjectValue`.
 * `getParamInterface(int i)` → `ClassPropertyInterface` — positional parameter interface.
-* `allowNulls()` — override and return `true` so the action accepts `NULL` arguments (defaults to `false`).
+* `allowNulls()` — returns `false` by default. Override it to return `true` to run the action with `NULL` arguments even without the [`NULL` option](/INTERNAL_operator.md#null).
 * Field `interfaces` — the unordered set of the action's `ClassPropertyInterface`s. Use `getParamInterface(i)` to access a parameter by position or `getOrderInterfaces()` for all interfaces in parameter order.
 
 ### `ExecutionContext`[​](#executioncontext "Direct link to executioncontext")
@@ -120,7 +120,7 @@ The action's constructor must be public. Its first parameter must have the exact
 
 * `getKeyObject(P key)` → `Object` — raw value, may be `null`
 * `getKeyValue(P key)` → `ObjectValue` — `DataObject` or `NullValue`
-* `getDataKeyValue(P key)` → `DataObject` — use for actions that reject `NULL` arguments
+* `getDataKeyValue(P key)` → `DataObject` — use for actions that do not run if any argument is `NULL`
 * `getBL()` → `BusinessLogics`
 * `getSession()` → current `DataSession`
 * `boolean apply() throws SQLException, SQLHandledException` — apply the current change session and return whether the apply succeeded
@@ -139,14 +139,14 @@ The action's constructor must be public. Its first parameter must have the exact
 
 `EventServer extends LifecycleAdapter` (abstract) — base for Spring beans.
 
-* `getEventName()` (abstract) — name for logging; **must return a constant** (called from a field initialiser before DI and the subclass constructor body run).
+* `getEventName()` (abstract) — name used for logging. **Return a constant**, typically a string literal. An `EventServer` field initializer calls this method before the subclass fields are initialized, the subclass constructor body runs or Spring injects dependencies.
 * `getLogicsInstance()` (abstract) — the bean's `LogicsInstance`.
 * `createSession()` → `DataSession` through `getLogicsInstance().getDbManager()`.
 * `getTopStack()` → top-level `NewThreadExecutionStack` (a single instance per bean).
 
 `MonitorServer extends EventServer` — `getStack()` via `ThreadLocalContext.assureMonitor(this)`. Used for most Spring bean components.
 
-`RmiServer extends EventServer` — `getStack()` via `ThreadLocalContext.assureRmi(this)`. Used for beans exported over RMI. The remote interface must extend `lsfusion.interop.server.RmiServerInterface`.
+`RmiServer extends EventServer` — `getStack()` via `ThreadLocalContext.assureRmi(this)`. Used for beans [exported over RMI](#rmi-export).
 
 ### Threads[​](#threads "Direct link to Threads")
 
@@ -189,7 +189,7 @@ Skipping the `aspectAfter...` is not an option: the ThreadLocal stays dirty, and
 
 **Handing work over to another thread.** `ExecutionContext` is bound to the thread that produced it (its `stack`, `getSession()`, active aspects) — you cannot just pass `context` into `executor.submit(...)` and keep working there. The right patterns are:
 
-* In lsFusion code — the `NEWTHREAD action` / `NEWEXECUTOR { NEWTHREAD action; } CLIENT conn NOWAIT` / `NEWTHREAD action SCHEDULE PERIOD ms` operators (see `NewThreadAction`). The platform builds a notification, delivers it to the right navigator or scheduler pool, and on the new thread builds a fresh `ExecutionContext` through `context.override(env, stack, asyncResult)`.
+* In lsFusion code, use [`NEWTHREAD`](/NEWTHREAD_operator.md) to run the action in another thread and [`NEWEXECUTOR`](/NEWEXECUTOR_operator.md) to choose the execution service. The platform creates an `ExecutionContext` for the new thread.
 * In Java code — `context.override(stack)` / `context.override(env, stack, ...)` to swap the stack within the same thread, and `RemoteNavigator.pushNotification(Notification)` to deliver work to a specific navigator on its own thread context.
 
 **Anti-patterns:**
@@ -229,8 +229,8 @@ Each task gets its own `DataSession` (do not share). Always catch and log except
 
 `RmiManager` (obtained via `getLogicsInstance().getRmiManager()`):
 
-* `bindAndExport(String name, Remote remote)` — export + register in the RMI registry under `<exportName>/<name>`
-* `unbindAndUnexport(String name, Remote remote)` — reverse
+* `bindAndExport(String name, Remote remote)` — exports the object and registers it under `<exportName>/<name>`, the name the client looks up in the RMI registry. `exportName` is configured on `rmiManager` and `name` is the service identifier, e.g. `"EquipmentServer"`.
+* `unbindAndUnexport(String name, Remote remote)` — removes the registry entry and stops exporting the object.
 * `export(Remote)` / `unexport(Remote)` / `bind(name, Remote)` / `unbind(name)` — lower-level
 
 The remote interface extends `lsfusion.interop.server.RmiServerInterface`. Remote methods declare `throws RemoteException`.
