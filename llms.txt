@@ -1322,7 +1322,7 @@
 
 ## React_component_views
 
-- [Component views and CUSTOM](/React_component_views.md): Like a container (React views), a tree's table, a toolbar, filter controls, a filter group and a property's filter of the form design can be drawn by a React component of their own instead of the platform's view of them. A React component can also be the render function that the CUSTOM option gives a property or an object group: it draws one cell of the property, or the rows of the group as one of its view types.
+- [Component views and CUSTOM](/React_component_views.md): Like a container (React views), a tree's table, a toolbar, filter controls, a sorting editor, a filter group and a property's filter of the form design can be drawn by a React component of their own instead of the platform's view of them. A React component can also be the render function that the CUSTOM option gives a property or an object group: it draws one cell of the property, or the rows of the group as one of its view types.
 
 ## React_filters_and_toolbar
 
@@ -1346,7 +1346,7 @@
 
 ## React_trees_sortings_selection
 
-- [Trees, sortings and selection in React](/React_trees_sortings_selection.md): A React view that draws the rows of an object group gets in props.data the same state of those rows as the platform's table has, and changes it through props.controller: the hierarchy of an object tree and which of its nodes are open, the sortings, and the selected rows and columns. It also copies and pastes the selected cells as that table does.
+- [Trees, sortings and selection in React](/React_trees_sortings_selection.md): A React view reads the state of the parts it draws from props.data and changes it through props.controller. The view that draws the rows can expand and collapse tree nodes, select rows and columns, and copy and paste selected cells. By default it also controls the sortings.
 
 ## React_view_controller
 
