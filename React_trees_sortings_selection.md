@@ -123,7 +123,7 @@ Passing `data.<group>.orders` back through the array form would therefore remove
 
 #### The `noSort` attribute[​](#no-sort "Direct link to no-sort")
 
-Each property says whether a view should offer sorting by it: `data.<group>.<property>.noSort` is `true` for a property whose design says so:
+Each property says whether a view should offer sorting by it: `data.<group>.<property>.noSort` is `true` for a property whose design says so, and absent for any other:
 
 ```
 DESIGN orders {
