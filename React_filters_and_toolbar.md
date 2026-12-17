@@ -290,7 +290,7 @@ The platform draws no conditions of its own for such a group, but its [table fil
 
 * F3 states the value of the [current cell](#filter-controls) at once, including in a [property filter](#property-filters), with no editor of the platform's to confirm it: the component edits it. Alt+F3 uses the default comparison for its new condition. The change is sent at once or, in the [manual apply mode](#filter-controls), on the apply.
 
-  None is started where no row is current — an empty grid, or a pivot, a map, a calendar or a custom view, which have no cell —, or on a cell whose property `filterProperties` does not list — a file property's cell excepted: F3 states a condition on it, which a view states with no value alone —, or that shows another value than it is filtered by;
+  None is started where no row is current — an empty grid, or a pivot, a map, a calendar or a custom view, which have no cell —, or on a cell whose property `filterProperties` does not list — a file property's cell excepted: F3 states a condition on it, which a view states with no value alone —, or that shows another value than it is filtered by — a [selection](/React_projection.md#select) of one value excepted: F3 states the value of the option picked, its `value`;
 
 * typing in a column starts no condition. A grid with quick search keeps it. The apply button is the filter controls': the platform's in `FILTERCONTROLS(o)`, while they are shown, or the component's, where it draws them — in the [manual apply mode](#filter-controls) a change waits for it.
 
