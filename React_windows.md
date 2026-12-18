@@ -202,12 +202,12 @@ Three mistakes are reported in the page: a name no logged message has, a second 
 
 and each message has:
 
-| Field     | Meaning                                                                                                                     |
-| --------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `name`    | Its own name, so a component that was handed the entry alone can still place the message                                    |
-| `caption` | The caption of the action that logged the message, drawn with [`<Caption value={m.caption}/>`](/React_rendering.md#caption) |
-| `time`    | When the message arrived, in milliseconds — what the standard panel prints on its date line                                 |
-| `failed`  | Whether the message is an error — the panel's only distinction between two messages, and the one a component styles from    |
+| Field     | Meaning                                                                                                                                                                                                                |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`    | Its own name, so a component that was handed the entry alone can still place the message                                                                                                                               |
+| `caption` | The message's header (for [`MESSAGE`](/MESSAGE_operator.md), the value of its `HEADER` expression, or `lsFusion` if it is omitted or `NULL`), drawn with [`<Caption value={m.caption}/>`](/React_rendering.md#caption) |
+| `time`    | When the message arrived, in milliseconds — what the standard panel prints on its date line                                                                                                                            |
+| `failed`  | Whether the message is an error — the panel's only distinction between two messages, and the one a component styles from                                                                                               |
 
 A message is markup, so what the projection includes is only what the standard panel writes itself beside that markup. The name is the platform's own: two messages can have the same text, caption and second, so nothing about a message identifies it.
 
