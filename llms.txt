@@ -1420,6 +1420,10 @@
 
 - [Rules: integration](/Rules_integration.md): - Data import (IMPORT)
 
+## Rules_performance
+
+- [Rules: performance](/Rules_performance.md): - Slow and too long queries
+
 ## Rules_physical
 
 - [Rules: physical model](/Rules_physical.md): - Execution
