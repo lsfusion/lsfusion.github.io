@@ -29,6 +29,8 @@ To work with Docker containers, you need to install [Docker](https://docs.docker
     <!-- -->
     When searching for startup parameters in environment variables, Spring automatically converts them to uppercase and replaces dots with underscores. In the example above, the values of the environment variables will be substituted into the appropriate parameters: `user.setLanguage` and `user.setCountry`.
 
+  * Set the password of the `admin` user with the `LOGICS_INITIALADMINPASSWORD` environment variable ([`logics.initialAdminPassword`](/Launch_parameters.md#initialadminpassword)) in `environment` of the `server` service in `compose.yaml` before the first start of a new database.
+
   * Available lsFusion container images:
 
     <!-- -->
@@ -132,6 +134,7 @@ If your project inherits the Maven module of the lsFusion platform `logics`, you
   Startup and configuration are similar to the steps described in [Launching the lsFusion platform](#docker-platform) with some specifics:
 
   * The Docker Compose project name defaults to `artifactId` tag value. To generate a different project name, override the Maven property `docker.compose.projectName`.
+  * With the `embed-server` profile, the application server runs in the `logics` service instead of `server`, so server environment variables (including `LOGICS_INITIALADMINPASSWORD`) go to `environment` of `logics`.
 
 ***
 
