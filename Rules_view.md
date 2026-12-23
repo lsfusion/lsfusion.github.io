@@ -68,6 +68,10 @@
 
    In a container with the `custom` attribute the component decides itself what is edited, and `READONLY` there follows the `custom` rules.
 
+8. An optional filter of a list by a property (while it is empty, it filters nothing) SHOULD be declared with the `FILTER` option of that property: `PROPERTIES(o) READONLY date, nameCustomer FILTER`. In the default design the option gives both the input field and the condition, so the assistant SHOULD NOT add a `DATA LOCAL` property and the condition `customer(o) = filterCustomer() OR NOT filterCustomer()` only for this. A local property is needed when other logic (an action, the filter of another object group) also reads the selected object, when the rows of one specific object are needed and not of all the objects with a matching name, and when a user filter cannot state the condition. A customer that must always be selected is a `PANEL` object with `SELECTOR` (rule 5).
+
+   The default value of a declared filter is set in `EVENTS ON INIT` with [`FILTER PROPERTY orders.nameCustomer(o) FROM <string>`](/FILTER_ORDER_operators.md). The assistant MUST run it only when there is a value: `NULL` does not clear the filter but leaves only the rows where the property is `NULL`. By default, case-insensitive strings are filtered by full-text search (`Acme` also leaves `Acme Retail`), and for any string a comma in the value separates several values unless it is escaped with a backslash.
+
 ### Flow rules (`WAIT`, `NOWAIT`)[​](#flow-rules-wait-nowait "Direct link to flow-rules-wait-nowait")
 
 1. With neither option given, the platform picks the mode itself: the operator works synchronously when the form opens in a modal location, when the form it is opened from is modal, or when the current session may still be used afterwards, and asynchronously otherwise.
