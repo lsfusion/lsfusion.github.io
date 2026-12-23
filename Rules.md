@@ -18,7 +18,7 @@ This article does NOT contain the rules below. Each row is a separate article, r
 
 | name          | governs                                                                                                                                                                                                                | read it before                                                                                                                                                                                                                                                                                                   |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `properties`  | properties, `NULL` propagation, `GROUP`, `ABSTRACT` / `+=`, `ORDER`, `PARTITION`                                                                                                                                       | declaring or extending any property; writing any expression, including one in an action, an event, a constraint or a form                                                                                                                                                                                        |
+| `properties`  | properties, `NULL` propagation, `GROUP`, `AGGR`, `ABSTRACT` / `+=`, `ORDER`, `PARTITION`                                                                                                                               | declaring or extending any property; writing any expression, including one in an action, an event, a constraint or a form                                                                                                                                                                                        |
 | `changes`     | action bodies, `LOCAL`, `ABSTRACT` / `ACTION+`, `<-`, `FOR` / `WHILE`, `NEWTHREAD` / `NEWEXECUTOR`, `WHEN` and where local events run, `CONSTRAINT`, `NEWSESSION` / `NESTEDSESSION` / `APPLY`                          | declaring, extending or editing an action; writing any `LOCAL`, `<-`, `FOR`, `WHILE`, `NEWTHREAD`, `NEWEXECUTOR`, `WHEN`, `CONSTRAINT`, `PREV`, `SET`, `CHANGED`, `DROPPED`, `NEWSESSION`, `NESTEDSESSION` or `APPLY`; restricting a property's value choice; reasoning about when a change reaches the database |
 | `view`        | `FORM` blocks and object groups, `ORDERS`, `WAIT` / `NOWAIT`, `DESIGN`, `NAVIGATOR` placement across `WINDOW`s, jrxml and `SUBREPORT`, `ResourceBundle` and reverse translation                                        | writing or extending any `FORM` or `DESIGN`; opening a form with `SHOW` or `DIALOG`; adding anything to `NAVIGATOR`; creating or editing any jrxml, or reasoning about `PRINT`; writing any user-visible caption or `MESSAGE` text                                                                               |
 | `custom`      | the `CUSTOM` option of a form property, the `CUSTOM` view of an object group, a `custom` container on a React component or an HTML template, `props.data` and the controller, `CUSTOMS`, client JS / JSX / CSS modules | choosing a view beyond the table, pivot, calendar or map; handing data to a custom view or a custom container, or building a JSON payload for the client; writing or editing any JavaScript, JSX or CSS for the web client; calling the server from a component                                                  |
@@ -53,23 +53,17 @@ This article does NOT contain the rules below. Each row is a separate article, r
 
 ## Choice of mechanism (MANDATORY)[​](#choice-of-mechanism-mandatory "Direct link to Choice of mechanism (MANDATORY)")
 
-1. PLATFORM MECHANISMS FIRST. An application on lsFusion is written in `.lsf`. Wherever the platform provides a mechanism — the data model, computations, constraints, events, actions, session control, forms, access rights — the assistant MUST implement it with that mechanism: classes, properties, actions, `CONSTRAINT`, `WHEN`, `NEWSESSION` / `APPLY`, `FORM`, the security policy. The assistant MUST NOT use `.lsf` as a shell over its own implementation of these mechanisms in Java, JavaScript or another language: a separate server part, a separate interface with its own data operations, a computation or a check duplicated outside the platform, rows filtered, sorted or summed in a client component instead of the form's filters, the group's user filters and sortings, and properties.
+1. PLATFORM MECHANISMS FIRST. An application on lsFusion is written in `.lsf`. Wherever the platform provides a mechanism — the data model, computations, constraints, events, actions, session control, forms, access rights — the assistant MUST implement it with that mechanism: classes, properties, `CONSTRAINT`, `WHEN`, actions, `NEWSESSION` / `APPLY`, `FORM`, the security policy. The assistant MUST NOT use `.lsf` as a shell over its own implementation of these mechanisms in Java, JavaScript or another language: a separate server part, a separate interface with its own data operations, a computation or a check duplicated outside the platform, rows filtered, sorted or summed in a client component instead of the form's filters, the group's user filters and sortings, and properties.
 
 2. WHAT IS NOT APPLICATION CODE. The rule concerns the application's own code. It does not concern the platform's own Java implementation (the server and the clients), auxiliary development tooling (build, test and verification scripts), or the operators through which the platform itself admits code in another language, used for what they are for: `EXTERNAL` and `INTERNAL` for reaching a system outside the platform or a component of its own deployment, `FORMULA` for an SQL expression, `CUSTOM` and a custom view on a React component for rendering that the standard views do not provide. Java or JavaScript present in the project is not a violation in itself. Business logic moved out of `.lsf` is.
 
 3. WHEN CODE OUTSIDE `.lsf` IS ALLOWED. Only at an established limitation of the platform or an explicit requirement of the user, and only for the part that limitation or requirement covers. A documentation search with no suitable result does not establish a limitation: before deciding on such code the assistant MUST read the area's brief (`lsfusion_get_guidance(brief='<name>')`) and search `paradigm` and `how-to`.
 
+4. DECLARATIVE MECHANISMS FIRST. In new, changed and ported code the assistant MUST solve each part of the task with the most declarative mechanism that fits it. From declarative to imperative: classes → properties → aggregations (`AGGR`) → constraints → events → actions. A form is a declarative mechanism too: it combines information for display, printing and exchange.
+
 ## Mandatory workflow[​](#mandatory-workflow "Direct link to Mandatory workflow")
 
-1. ELEMENT IDENTIFICATION ORDER (MANDATORY) The assistant MUST reason about lsFusion elements strictly in the following order:
-
-   1. element types, modules, classes
-   2. properties
-   3. actions
-   4. forms
-   5. other elements
-
-   The assistant MUST NOT jump straight into actions or forms before clarifying the module / class / property context.
+1. FROM GENERAL TO SPECIFIC. The assistant MUST break a task down in this order: first the element types, modules and classes that set its context, then the individual elements; first the logical model, then the physical one.
 
 For development workflow, code checks and project search, follow the articles in the [access-kind table](#family-and-path-rules).
 
@@ -91,13 +85,11 @@ A. HOW-TO AND EXAMPLES
 
 B. DOCUMENTATION LOOKUP
 
-1. Before requesting documentation, the assistant MUST first determine the current element types.
+1. The assistant MUST retrieve the relevant definitions and syntax for the task's element types before editing.
 
-2. The assistant MUST retrieve the relevant definitions and syntax for those element types before editing.
+2. If syntax, behavior, or capability is uncertain, the assistant MUST consult documentation before proceeding.
 
-3. If syntax, behavior, or capability is uncertain, the assistant MUST consult documentation before proceeding.
-
-4. Community retrieval SHOULD be used only when docs and how-tos are insufficient for a deep or ambiguous task.
+3. Community retrieval SHOULD be used only when docs and how-tos are insufficient for a deep or ambiguous task.
 
 C. FEEDBACK / REPORTING (`lsfusion_report_feedback`)
 

@@ -68,11 +68,9 @@ INDEX customer(Order o), date(o);
 
 ## Modules[​](#modules "Direct link to Modules")
 
-1. The assistant MUST split lsFusion code into modules by domain logic or feature area, not by arbitrary technical grouping.
+1. The assistant SHOULD prefer relatively short modules.
 
-2. The assistant SHOULD prefer relatively short modules.
-
-   A single broad module SHOULD NOT keep growing when the logic naturally separates into smaller cohesive modules.
+2. A single broad module SHOULD NOT keep growing when the logic naturally separates into smaller cohesive modules.
 
 3. The assistant MUST apply low coupling and high cohesion: closely related classes, properties, actions, and forms SHOULD stay together, and cross-module dependencies SHOULD remain narrow and explicit.
 

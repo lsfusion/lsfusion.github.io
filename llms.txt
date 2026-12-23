@@ -1438,7 +1438,7 @@
 
 ## Rules_via_dev
 
-- [Rules: development](/Rules_via_dev.md): Project context
+- [Rules: development](/Rules_via_dev.md): Project search
 
 ## Rules_via_idedev
 

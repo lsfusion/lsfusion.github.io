@@ -4,7 +4,7 @@
 
 1. [Вычисления](/ru/How-to_Computations.md). Механизм построения вычисляемых свойств.
 2. [GUI](/ru/How-to_GUI.md). Разработка графического интерфейса пользователя.
-3. [Императивная логика](/ru/How-to_Imperative_logic.md). Разработка [действий](/ru/Actions.md), [событий](/ru/Events.md) и [ограничений](/ru/Constraints.md).
+3. [Императивная логика](/ru/How-to_Imperative_logic.md). Разработка [действий](/ru/Actions.md) и [событий](/ru/Events.md).
 4. [Декларативная логика](/ru/How-to_Declarative_logic.md). Разработка [ограничений](/ru/Constraints.md), [агрегаций](/ru/Aggregations.md), а также [наследование](/ru/User_classes.md#inheritance) пользовательских классов.
 5. [Поиск элементов](/ru/How-to_Searching_for_elements.md). Описание механизмов обращения одних элементов системы к другим.
 6. [Расширения](/ru/Extensions.md). Расширение функционала элементов системы после их объявления.

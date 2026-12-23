@@ -108,6 +108,8 @@
 
 19. The assistant MUST use `GROUP ... WHERE` only with `AGGR`, `NAGGR`, `CONCAT` or `LAST`. For `SUM`, `MAX`, `MIN` and `EQUAL` the condition goes into the aggregated expression with `IF` (`GROUP MAX f(x) IF cond(x) BY k(x)`), because these grouping types do not accept `WHERE` — see the [`GROUP` operator](/GROUP_operator.md).
 
+20. `AGGR` creates an object only when the aggregated property becomes non-`NULL`. When adding it over data on which that property is already non-`NULL`, the assistant MUST create the missing objects with a separate action, see [aggregations](/Aggregations.md).
+
 ### Abstract property rules (`+=`)[​](#abstract-property-rules- "Direct link to abstract-property-rules-")
 
 1. The value class of a `+=` implementation MUST fit within the value class declared on the abstract property. There is no implicit cast — an implementation with a wider class is rejected at server startup with a "wrong value class of implementation" error, whose `specified` and `expected` lines name the implementation's class and the declared one.

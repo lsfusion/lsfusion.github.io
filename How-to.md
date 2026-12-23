@@ -4,7 +4,7 @@
 
 1. [Computations](/How-to_Computations.md): The mechanism for composing calculated properties.
 2. [GUI](/How-to_GUI.md): Development of a graphical user interface.
-3. [Imperative logic](/How-to_Imperative_logic.md): Development of [actions](/Actions.md), [events](/Events.md), and [constraints](/Constraints.md).
+3. [Imperative logic](/How-to_Imperative_logic.md): Development of [actions](/Actions.md) and [events](/Events.md).
 4. [Declarative logic](/How-to_Declarative_logic.md): Development of [constraints](/Constraints.md) and [aggregations](/Aggregations.md), and also [inheritance](/User_classes.md#inheritance) of custom classes.
 5. [Searching for elements](/How-to_Searching_for_elements.md): Description of the mechanisms of calling certain system elements from other elements.
 6. [Extensions](/Extensions.md): Extension of the functionality of declared system elements.

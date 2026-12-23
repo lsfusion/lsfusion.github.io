@@ -11,13 +11,13 @@
 
 1. The assistant MUST avoid a `FOR` that iterates row by row when the same result can be expressed with a set-based construct.
 
-   A `FOR` iterates row by row only the parts of its body that cannot be executed for all rows at once (loop rule 3). A `FOR` with such parts SHOULD be the last resort when no declarative alternative exists, while a `FOR` whose whole body is executed at once, a `FOR ... NEW` that creates and fills objects included, is itself set-based. The one measured exception runs the other way: when the assigned value is a `GROUP` aggregate whose bounds correlate with the row being updated, and both sets are large, the set-based form can compile to a query that materializes the whole correlation, and a row-by-row `FOR ... NOINLINE` can be the faster one — where an index on the aggregated class lets each row's aggregate be answered by an index lookup.
+   A `FOR` iterates row by row only the parts of its body that cannot be executed for all rows at once (loop rule 3). A `FOR` whose whole body is executed at once, a `FOR ... NEW` that creates and fills objects included, is itself set-based. The one measured exception to this rule: when the assigned value is a `GROUP` aggregate whose bounds correlate with the row being updated, and both sets are large, the set-based form can compile to a query that materializes the whole correlation, and a row-by-row `FOR ... NOINLINE` can be the faster one — where an index on the aggregated class lets each row's aggregate be answered by an index lookup.
 
    Prefer set-based alternatives, for example:
 
    * aggregation or set materialization -> `GROUP SUM`, `GROUP CONCAT`, `GROUP MAX`, `GROUP LAST`, `GROUP AGGR`
    * assigning a property over a set -> direct property assignment with parameters instead of a `FOR ... DO` loop
-   * exporting tabular or hierarchical data -> `EXPORT FROM`, `EXPORT JSON FROM`, `EXPORT XML FROM`, `EXPORT CSV FROM`
+   * exporting data -> `EXPORT` of a form, `EXPORT FROM`
    * building structured payloads -> `JSON FROM`, `XML FROM`
    * bulk integration writes -> `NEW`, `DELETE`, or set-based property change instead of a per-row `FOR`
 
@@ -114,11 +114,11 @@
 
 1. A `WHEN` event fires whenever its condition becomes true during a session and writes its target property unconditionally. If the same target property is also changed explicitly elsewhere in the session (user input, action assignment, import), the event overwrites that explicit change.
 
-2. When the event's purpose is only to derive or default a value from other inputs, the assistant SHOULD guard the condition with `AND NOT CHANGED(<target>)` for each target property the event writes.
+2. When the event's purpose is only to default a value from other inputs, the assistant SHOULD guard the condition with `AND NOT CHANGED(<target>)` for each target property the event writes.
 
    This prevents the event from clobbering an explicit change to the target made in the same batch of changes. For a `LOCAL` event the protection is that narrow: change operators there count changes since the previous execution of local events (after every change on a form, when a form is opened, at the start of `APPLY`, when a nested session is created), and that reference point moves even when the handler did not fire. A target value set earlier — preset when the object was created before the form was opened, or entered in a previous form request — no longer counts as changed and is overwritten when the source changes. Only for a global `WHEN` is the reference point the database, so there the guard covers the whole session.
 
-3. The guard SHOULD be omitted only when the event must forcibly override any explicit change — for example, maintained totals, audit stamps, or invariants the user is not allowed to bypass.
+3. The guard SHOULD be omitted only when the event must forcibly override any explicit change — for example, audit stamps.
 
 4. Rules 1-3 describe the event-action form `WHEN <condition> DO <target> <- <expr>`. The calculated event form `<target> <- <expr> WHEN <condition>` behaves differently: its change is calculated when the target property is accessed in a session that has changed a property its condition depends on (changes only to the event's value sources are insufficient to trigger recalculation), and an explicit change of that property in the session takes priority over the event's change.
 
@@ -146,9 +146,9 @@
 
 1. When a value choice in one property must be restricted by the values of other properties (sibling fields of the form, the context, related objects), the assistant SHOULD first consider `CONSTRAINT ... CHECKED BY <property>`.
 
-   `CHECKED BY` makes the change dialog for the listed property filter out the values that would violate the constraint, and refuses such a value passed by a custom component with `controller.change(value)`, so the restriction is enforced at selection. The filter is not applied to a value written in some other way: a violating one is rejected only when the constraint itself is checked.
+   `CHECKED BY` makes the change dialog for the listed property filter out the values that would violate the constraint, and refuses such a value passed by a custom component with `controller.change(value)`, so the restriction is enforced at selection. The filter is not applied to a value written in some other way ([details](/CONSTRAINT_statement.md)): a violating one is rejected only when the constraint itself is checked.
 
-2. Manual form filters or hand-rolled validation actions SHOULD be the fallback when `CHECKED BY` cannot express the restriction (e.g. the filter depends on UI state not modeled as a property, or the rule is advisory, not enforced) — and also when the value is written in a way the filter does not reach: by an assignment in an action, or by a change handler of the form that requests it with `INPUT` without the `CHANGE` block ([details](/CONSTRAINT_statement.md)).
+2. Manual form filters or hand-rolled validation actions SHOULD be the fallback when `CONSTRAINT` cannot express the restriction (e.g. it depends on UI state not modeled as a property, or is advisory, not enforced).
 
 3. The assistant SHOULD NOT put heavy aggregates over large tables (especially nested non-materialized ones) into a `CONSTRAINT` condition: the incremental check at apply can expand into an impractically large query, even with computation hints on the properties.
 
