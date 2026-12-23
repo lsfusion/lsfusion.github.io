@@ -96,9 +96,9 @@ For a group `g` outside a tree, the view drawing the rows gets `data.g.orders` b
 
 [`ORDER ... FROM`](/FILTER_ORDER_operators.md) applies this same structure and `ORDERS ... TO` reads it, using the [form's property naming convention](/Form_and_navigator_controllers.md#property-names). Neither has `column`: `ORDER` skips a sorting by a property grouped in columns, and `ORDERS` writes such a sorting without its column.
 
-Beside `orders`, `orderProperties` lists the properties the user can sort by. Each entry is `{property, caption}`, with the same name and design caption as in [`filterProperties`](/React_filters_and_toolbar.md#filters). If the design provides no caption, `caption` is `null`.
+Beside `orders`, `orderProperties` lists the properties the user can sort by. Each entry is `{property, caption}`, with the same name and caption as in [`filterProperties`](/React_filters_and_toolbar.md#filter-properties). A property grouped in columns has `columns` in place of `caption`, as there, but without the columns its `SHOWIF` hides; one of them can be passed as a sorting's `column`.
 
-The list follows the order of the table's groups and, within each group, the order of the properties on the form. It omits properties with `noSort` and properties without an integration SID. A separate editor can thus offer a property even when its own view has no entry for it.
+The list follows the order of the table's groups and, within each group, the order of the properties on the form. It omits properties with `noSort` and properties without an integration SID. A separate editor can thus offer a property even when its own view has no entry for it. The list is replaced when the table's columns a sorting can be on, or their captions, change.
 
 A sorting identifies a property by its [name within the group](/React_projection.md#reserved-names), as a [condition](/React_filters_and_toolbar.md#filters) does. Even a panel property drawn in another container or by the platform appears by name and can be named in a sorting change.
 
@@ -179,7 +179,7 @@ A property grouped in columns (`COLUMNS (k)`) has one column for each row of its
 * `pending` is the property's own, on its entry: the server holds back the values of all its columns at once.
 * Of a property the platform draws in the view's part, the rows have no cells, its `columns` no `value` and its entry no `pending`: the platform draws its cells ([an lsFusion editor in every row](/React_platform_components.md#live-editor)). Its `columns` give each column what names it and the labels React draws of it — `caption`, `image`, `comment`, a list one's `footer`; an action's give no labels, its buttons' faces being the platform's, and a panel action, placed whole, has no `columns` at all.
 
-The columns update when the rows of the column groups change. The projection omits a column hidden by its `SHOWIF` from `columns` and omits its cells from the rows.
+The columns update when the rows of the column groups change. The projection omits a column hidden by its `SHOWIF` from the entry's `columns` and omits its cells from the rows.
 
 ```
 export function Quantities({data, controller}) {
@@ -275,7 +275,7 @@ While the table shows the rows as another view — a pivot, a map, a calendar, a
 | -------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `properties.onActivate(handler)` | Gives the view's handler of the activation of a column, and returns the function that takes it back |
 
-The handler is called with the column's name each time the form activates the column — the column that is current already too —, at once, before the form is told the active property: the field the focus leaves loses it first, as in the platform's table, so its blur does not take the active property back from the column. For a property grouped in columns, the handler receives the property's name. A column the form does not show now, or one whose [`focusable`](/DESIGN_statement.md) is `FALSE`, is not activated, and the handler is not called. What the handler throws is logged, and the column is made current all the same. A handler given after the activation is not called for it: a view that the form's opening draws may give its handler only after the form's `ON INIT` activates a column, and is then told by the column's entry alone, which says `current` — so such a view focuses the current column's cell itself as it is drawn.
+The handler is called with the column's name each time the form activates the column — the column that is current already too —, at once, before the form is told the active property: the field the focus leaves loses it first, as in the platform's table, so its blur does not take the active property back from the column. For a property grouped in columns, the handler receives the property's name and, as a second argument, the key of the column the form activates, as the entry's [`columns`](#columns) give it. A column the form does not show now, or one whose [`focusable`](/DESIGN_statement.md) is `FALSE`, is not activated, and the handler is not called. What the handler throws is logged, and the column is made current all the same. A handler given after the activation is not called for it: a view that the form's opening draws may give its handler only after the form's `ON INIT` activates a column, and is then told by the column's entry alone, which says `current` — so such a view focuses the current column's cell itself as it is drawn.
 
 The handler given last is the one called, and the function `onActivate` returns takes back only its own handler, so that a React effect gives and takes it back:
 

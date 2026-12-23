@@ -42,7 +42,7 @@ One on a file property is the exception: its `value` is a link to the file, not 
 `controller.<group>.filters.change(condition)` — a member of the group where `filters` is — changes **one** condition and leaves the group's other conditions, and their order, alone:
 
 * it takes the place of the FIRST condition on the same property — a range is two conditions on one property, and its other bound stays —, keeping what it does not state of that condition's comparison, negation and `or`. For a property grouped in columns, it takes the place of the first condition on the same property and column;
-* when there is none, it takes the place of the property's [filter](#property-filters), where the group has one, else is appended — the default way, either way.
+* when there is none, it takes the place of the property's [filter](#property-filters), where the group has one — on that column, for a property grouped in columns —, else is appended; the default way, either way.
 
 So `{property: 'price', value: 300}` turns `price > 100 OR …` into `price > 300 OR …`. A condition with no `value` — absent, `null`, `''`, or one its type reads as `NULL`: `false` of a `BOOLEAN` property (a `TBOOLEAN`'s `false` is a value) — takes that first condition off, alone.
 
@@ -100,20 +100,22 @@ A tree has one filter box for all its groups, `FILTERS(TREE <tree>)`, and its us
 
 #### Properties a condition can be on[​](#filter-properties "Direct link to Properties a condition can be on")
 
-Beside `filters`, the user filters say what a condition can be on — `filterProperties`, design data, there from the start: the group's properties a condition can name, wherever they are drawn, in the form's order — on a tree's node, the properties of all its groups, those of the upper groups first. Each is an object:
+Beside `filters`, the user filters say what a condition can be on — `filterProperties`, there from the start: the group's properties a condition can name, wherever they are drawn, in the form's order — on a tree's node, the properties of all its groups, those of the upper groups first. Each is an object:
 
-| Field            | Meaning                                                                                                                                                                                        |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `property`       | The property, named as a condition names it                                                                                                                                                    |
-| `caption`        | Its caption in the design, `null` where the design gives none                                                                                                                                  |
-| `type`           | The type of a condition's value: `string`, `number`, `date`, `boolean` or `json` — the FILTER type, by which `value` is read and written                                                       |
-| `compares`       | The comparisons the platform's own filter editor offers for it, in the format used by `filters`                                                                                                |
-| `defaultCompare` | The one that editor starts with — the one the design named, which need not be one of `compares`                                                                                                |
-| `echoSymbols`    | `true` where the platform shows the property's value as `*` characters ([`echoSymbols`](/React_projection.md#option-list), a password), so a condition's value is hidden too; absent otherwise |
+| Field            | Meaning                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `property`       | The property, named as a condition names it                                                                                                                                                                                                                                                                                             |
+| `caption`        | Its caption, as the platform's filter panel shows it: the one the user has given it in the [table's settings](/User_interface.md) where the table is a grid the platform draws, else the `HEADER` value where the property has one, else the caption in the design. Where the one taken is empty, it is the property's name on the form |
+| `type`           | The type of a condition's value: `string`, `number`, `date`, `boolean` or `json` — the FILTER type, by which `value` is read and written                                                                                                                                                                                                |
+| `compares`       | The comparisons the platform's own filter editor offers for it, in the format used by `filters`                                                                                                                                                                                                                                         |
+| `defaultCompare` | The one that editor starts with — the one the design named, which need not be one of `compares`                                                                                                                                                                                                                                         |
+| `echoSymbols`    | `true` where the platform shows the property's value as `*` characters ([`echoSymbols`](/React_projection.md#option-list), a password), so a condition's value is hidden too; absent otherwise                                                                                                                                          |
 
 An action, a property with no integration SID and one whose integration SID its group has twice are not listed: a view can state no condition on them. Nor is a file property: a condition on one is listed in `filters` all the same, and is stated with no value alone, as above.
 
-A property grouped in columns appears once in `filterProperties`.
+A property grouped in columns appears once in `filterProperties` and has `columns` in place of `caption`: its [columns](/React_trees_sortings_selection.md#columns) in the platform's order, those its `SHOWIF` hides too, as the platform's filter panel offers them. Each has the `key`, `objectValues` and `objects` handle of the entry's column and its `caption`, so it can be passed as a condition's `column`.
+
+`filterProperties` is replaced when the table's columns a condition can be on, or their captions, change, whoever draws the rows. A property the table has no column of — a panel property, or one a group's React `CUSTOM` is not given because of its name — keeps the caption in the design; one grouped in columns has an empty `columns` then.
 
 ### Filter controls[​](#filter-controls "Direct link to Filter controls")
 
@@ -225,7 +227,7 @@ controller.i.filter.name.change(null);                     // ... and not any mo
 
 | Field                       | Meaning                                                                                                                                                                                                                                                                                                                       |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `caption`                   | The property's caption in the design, `null` where the design gives none                                                                                                                                                                                                                                                      |
+| `caption`                   | The property's caption, as in `filterProperties`                                                                                                                                                                                                                                                                              |
 | `type`                      | The type of a condition's value: `string`, `number`, `date`, `boolean` or `json` — the FILTER type, by which `value` is read and written                                                                                                                                                                                      |
 | `echoSymbols`               | `true` where the platform shows the property's value as `*` characters, as in `filterProperties`; absent otherwise                                                                                                                                                                                                            |
 | `active`                    | Whether the filter has a condition — one comparing with `NULL` too, whose `value` is `null` as with none (`false` on a `BOOLEAN` property)                                                                                                                                                                                    |
@@ -267,7 +269,7 @@ DESIGN items {
 }
 ```
 
-A value committed in the row is the filter's, sent as any change is; a condition the view states on the property shows in it. For F3 over a view's conditions, the property must be in `filterProperties`, or be a file property ([Custom filter panel](#custom-filter-panel)). Where the toolbar turns the platform's filters off (`showFilters = FALSE`), nobody draws such a filter, as in a form with no React view.
+A value committed in the row is the filter's, sent as any change is; a condition the view states on the property shows in it — of a property grouped in columns, a condition on the filter's column alone. For F3 over a view's conditions, the property must be in `filterProperties`, or be a file property ([Custom filter panel](#custom-filter-panel)). Where the toolbar turns the platform's filters off (`showFilters = FALSE`), nobody draws such a filter, as in a form with no React view.
 
 A filter with a React component of its own — `FILTER(name(i)) { custom = 'NameSearch'; }` — draws its part in its own view ([A component's own view](/React_component_views.md#component-views)).
 
@@ -457,7 +459,7 @@ DESIGN items {
 They work over the view's rows as over the standard grid, with what those rows can tell them:
 
 * the toolbar has the buttons that need no table: the filter button, the count of the rows, the export and the manual update — not the view type switch, the settings or the sum of a column;
-* the filter panel's conditions can be on the columns the view includes, by their captions, and a new one starts on [the cell a condition is added on](#filter-controls). The panel states them as the group's list, the one a `FILTER` action sets, and the view's rows follow it;
+* the filter panel's conditions can be on the columns the view includes, by their captions — of a property grouped in columns, on those its `SHOWIF` hides too —, and a new one starts on [the cell a condition is added on](#filter-controls). The panel states them as the group's list, the one a `FILTER` action sets, and the view's rows follow it;
 * where the view draws the conditions too — it gets the group's `filters` —, the platform builds no panel: its controls and the toolbar's filter button give the [commands over the view's conditions](#custom-filter-panel);
 * the keys of the platform's grid are not there, so the controls open from the toolbar's filter button — the `filterControlsVisible` member of the view's [toolbar](#toolbar), where the view draws it —, and where the design hides the toolbar, nothing opens them: they start hidden, as over the standard grid, and stay so.
 
