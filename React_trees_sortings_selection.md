@@ -38,7 +38,7 @@ If an expand or collapse request fails without updating the rows, `expanded` kee
 
 Rows arrive as the tree is opened — past the roots, a group of a tree returns only the rows under nodes that are currently expanded, which is why, before anything is opened, its lower groups project an empty list.
 
-A row of a group below contains the path to its ancestors, so a row made current — through `change(row)`, or by the server — makes the rows on that path current in their groups as well. `current` follows the path up, as the platform's tree selects one node. The groups below it have no current row — the server clears their current objects when a row above is chosen. Every row in those groups has `current` set to `false` until a row is chosen there again.
+A row of a group below contains the path to its ancestors, so a row made current — through `change(row)`, or by the server — makes the rows on that path current in their groups as well. `current` follows the path up, as the platform's tree selects one node. The groups below it have no current row — the server clears their current objects when a row above is chosen. No row in those groups has `current` until a row is chosen there again.
 
 #### Expansion and collapse[​](#expand-collapse "Direct link to Expansion and collapse")
 
@@ -173,7 +173,7 @@ A view that changes the sortings through its own headers offers a sorting only b
 A property grouped in columns (`COLUMNS (k)`) has one column for each row of its column groups.
 
 * The property entry, `data.<g>.<prop>`, contains a `columns` array in the platform's column order. Each column has a `key`, `objectValues` and an `objects` handle, as a row does. With one column group shown as a list, `key` is the key of that group's row; a column group in `PANEL` view is in no column's key.
-* A list property's column contains `caption`, `image`, `footer`, `comment`, `tooltip` and `defaultValue` where set. For properties the view draws in the grid's rows, the column also has [`current` and `selected`](#selection). Property-level fields such as `type`, `notNull` and `hidden` are on the property entry.
+* A list property's column contains `caption`, `image`, `footer`, `comment`, `tooltip` and `defaultValue` where set. For properties the view draws in the grid's rows, the column also has [`current` and `selected`](#selection) while they are true. Property-level fields such as `type`, `notNull` and `hidden` are on the property entry.
 * For a list property, `row.<prop>` is an object without a prototype. It contains only the cells, each keyed by `String(column.key)`. Keys such as `value`, `loading` and `__proto__` work like any other key. For example, `row.qty[column.key]` contains `value`, `readOnly`, `background`, `loading` and the other cell attributes.
 * Each element of a panel property's `columns` contains its own `value` and the cell attributes of a panel property.
 * `pending` is the property's own, on its entry: the server holds back the values of all its columns at once.
@@ -210,9 +210,9 @@ A view that draws the rows of a group not in a tree selects rows and columns as 
 
 The selected rows are a range the server keeps, in the group's current order ([selection](/Selection_SELECT.md)), so the range also holds rows the view has not read. A row in the range has `selected` in `list`; a `change` to a row changes the range on the rows of `list` at once, before the server answers — unless `'extend'` runs it on from a current row `list` does not have, which the answer brings.
 
-The columns are the list properties and actions the view draws in its rows, in the order of `properties`: an action's column can be the current one and is in a range of columns, as in the platform's table, so the keyboard of the view reaches a button in a row. The entry of a column — the one its caption is in — has `current`, whether the column is the current one, and `selected`, whether the range of selected columns holds it. A cell is selected where its row and its column are.
+The columns are the list properties and actions the view draws in its rows, in the order of `properties`: an action's column can be the current one and is in a range of columns, as in the platform's table, so the keyboard of the view reaches a button in a row. The entry of a column — the one its caption is in — has `current: true` while the column is the current one, and `selected: true` while the range of selected columns holds it; otherwise the field is absent. A cell is selected where its row and its column are.
 
-A property grouped in columns contributes each of its shown columns, in the order of `columns`. Each column object in `columns` has its own `current` and `selected`. Properties grouped under the same name with the same column groups (`COLUMNS 'name' (k)`) interleave by column, as in the platform's table (`qty A`, `price A`, `qty B`, `price B`).
+A property grouped in columns contributes each of its shown columns, in the order of `columns`. Each column object in `columns` has its own `current` and `selected`, by the same rule. Properties grouped under the same name with the same column groups (`COLUMNS 'name' (k)`) interleave by column, as in the platform's table (`qty A`, `price A`, `qty B`, `price B`).
 
 The members that change the selection are on the group's member where its rows are drawn, and only there:
 
@@ -285,7 +285,7 @@ function Rows({ data, controller }) {
     React.useEffect(() => controller.i.properties.onActivate(name =>
         rows.current.querySelector(`[data-current="true"] [data-column="${name}"]`)?.focus()), [controller]);
     return <div ref={rows}>{data.i.list.map(row =>
-        <div key={row.key} data-current={String(row.current)}>
+        <div key={row.key} data-current={row.current}>
             {['name', 'qty'].map(name => <span key={name} data-column={name} tabIndex={-1}>{row[name].value}</span>)}
         </div>)}</div>;
 }
