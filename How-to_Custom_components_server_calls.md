@@ -92,7 +92,7 @@ NAVIGATOR {
 
 The key points:
 
-* `CUSTOM 'itemBoard'` — the object group is drawn by the JS function *itemBoard* instead of a table; `PAGESIZE 0` makes the component receive all objects rather than the first page.
+* `CUSTOM 'itemBoard'` — the object group is drawn by the JS function *itemBoard* instead of a table; `PAGESIZE 0` makes the component receive all objects rather than [only a part of them](/Object_blocks.md#pagesize).
 * In [`CUSTOMS`](/FORM_statement.md#customs) we give the [calls from the board](/Form_and_navigator_controllers.md#access) explicit signatures, including `discount[]` without parameters, so that adding overloads later will not change what the board calls.
 * `FILTERS NOT archived(i)` — the reaction to `change('archived', …)` is visible at once: the card disappears.
 

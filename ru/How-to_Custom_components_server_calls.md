@@ -92,7 +92,7 @@ NAVIGATOR {
 
 Ключевые места:
 
-* `CUSTOM 'itemBoard'` — группу объектов рисует JS-функция *itemBoard* вместо таблицы; `PAGESIZE 0` — компонент получает все объекты, а не первую страницу.
+* `CUSTOM 'itemBoard'` — группу объектов рисует JS-функция *itemBoard* вместо таблицы; `PAGESIZE 0` — компонент получает все объекты, а не [только их часть](/ru/Object_blocks.md#pagesize).
 * В [`CUSTOMS`](/ru/FORM_statement.md#customs) для [вызовов с доски](/ru/Form_and_navigator_controllers.md#access) указываем сигнатуры явно, в том числе `discount[]` без параметров, чтобы при добавлении перегрузок доска по-прежнему вызывала те же действия и свойства.
 * `FILTERS NOT archived(i)` — реакция на `change('archived', …)` видна сразу: карточка исчезает.
 

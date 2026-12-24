@@ -26,7 +26,7 @@ We need to find all the books containing a given line and display a message with
 
 ```
 findNemo 'Find book' ()  {
-    FOR isSubstring(name(Book b), 'Nemo') DO {
+    FOR name(Book b) LIKE '%Nemo%' DO {
         MESSAGE 'Found book ' + name (b) + ' with internal code ' + b;
     }
 }
@@ -35,7 +35,7 @@ EXTEND FORM books
 ;
 ```
 
-Use the isSubstring property (defined in the `Utils` system [module](/Modules.md)) to identify whether a given line contains another line.
+Use the [`LIKE` operator](/LIKE_operator.md) to identify whether a given line contains another line: `%` in its pattern stands for any number of characters. The comparison is case-insensitive, since `name[Book]` is of the `ISTRING[50]` class.
 
 ## Example 2[​](#example-2 "Direct link to Example 2")
 
