@@ -296,6 +296,10 @@ public class ClientBeep implements ClientAction {
 ### Решение[​](#решение-4 "Прямая ссылка на этот заголовок")
 
 ```
+MODULE MessageListener;
+
+REQUIRE SystemEvents;
+
 CLASS Message;
 text 'Text' = DATA STRING (Message);
 receivedMessage (STRING str) {

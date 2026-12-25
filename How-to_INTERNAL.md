@@ -296,6 +296,10 @@ The canonical pattern for a long-lived server component is a bean registered in 
 ### Solution[​](#solution-4 "Direct link to Solution")
 
 ```
+MODULE MessageListener;
+
+REQUIRE SystemEvents;
+
 CLASS Message;
 text 'Text' = DATA STRING (Message);
 receivedMessage (STRING str) {
