@@ -82,7 +82,7 @@
 
 2. In synchronous mode `WINDOW` is a tab that blocks the calling form, and from a form shown as a window such a tab is shown as a window. So `SHOW ... WINDOW` from a form shown as a window (`FLOAT`) without `NOWAIT` opens a window, not a tab: such a form is modal, so the default mode there is synchronous (rule 1). To open a tab from it, the assistant MUST specify `NOWAIT`.
 
-3. The action of a navigator element and a client's launch event handler (`onDesktopClientStarted[]`, `onWebClientStarted[]`) run with the session taken to be used afterwards, so a `SHOW` there with neither option is synchronous (rule 1), and such a tab blocks the navigator until it is closed. To open a tab there, the assistant MUST specify `NOWAIT`.
+3. The action of a navigator element and a client's launch event handler (`onDesktopClientStarted[]`, `onWebClientStarted[]`) run with the session taken to be used afterwards, so a `SHOW` there with neither option is synchronous (rule 1): the rest of the action, or the next handlers of the event, run only once the form is closed, and until then the desktop client does not support running other actions of the navigator. To open a tab there, the assistant MUST specify `NOWAIT`.
 
 ## Form design[​](#form-design "Direct link to Form design")
 

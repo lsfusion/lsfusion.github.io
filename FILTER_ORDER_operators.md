@@ -23,7 +23,7 @@ The operators work with the [interactive view](/Interactive_view.md) of an open 
 * the singular operators (`ORDER`, `FILTER`, `FILTERGROUP`, `FILTER PROPERTY`) **apply** the value from the `FROM` block to the form element — the same orders and filters the user can set on it;
 * the plural operators (`ORDERS`, `FILTERS`, `FILTERGROUPS`, `FILTERS PROPERTY`) **read** the current value of the form element into the property from the `TO` block.
 
-A singular operator applies the value at once: a plural operator later in the same action reads the new value, and the form shows it together with its other changes. It does not trigger the [form events](/Form_events.md) `ORDERS`, `FILTERS`, `FILTERGROUPS` and `FILTERS PROPERTY`, which occur when the user changes the orders or filters; the `ORDER` and `FILTER` events of a group object occur on any change of them, this one included.
+A singular operator applies the value at once: a plural operator later in the same action reads the new value, as do the [object group operators](/Object_group_operator.md#update) `FILTER` and `ORDER`, and the form shows it together with its other changes. It does not trigger the [form events](/Form_events.md) `ORDERS`, `FILTERS`, `FILTERGROUPS` and `FILTERS PROPERTY`, which occur when the user changes the orders or filters; the `ORDER` and `FILTER` events of a group object occur on any change of them, this one included.
 
 The form element is given by its name: `groupObjectId` — a group object (its orders or filters), `filterGroupId` — a filter group, `formPropertyId` — a form property (its filter).
 
