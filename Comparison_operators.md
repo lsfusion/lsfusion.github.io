@@ -16,7 +16,7 @@ expression1 >= expression2
 
 ### Description[​](#description "Direct link to Description")
 
-The `=` and `==` forms are equivalent. Each operator takes two operands and cannot be chained — `expression1 < expression2 < expression3` is not valid. The evaluation order relative to other operators follows [operator priority](/Operator_priority.md).
+The `=` and `==` forms are equivalent. Each operator takes two operands and cannot be chained — `expression1 < expression2 < expression3` is not valid. The `NULL` literal, or a property declared as `NULL`, can be an operand only in the code of a [metacode](/Metaprogramming.md#metacode), where a parameter may be replaced with the literal. The evaluation order relative to other operators follows [operator priority](/Operator_priority.md).
 
 ### Parameters[​](#parameters "Direct link to Parameters")
 

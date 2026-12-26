@@ -72,6 +72,8 @@
 
    The default value of a declared filter is set in `EVENTS ON INIT` with [`FILTER PROPERTY orders.nameCustomer(o) FROM <string>`](/FILTER_ORDER_operators.md). The assistant MUST run it only when there is a value: `NULL` does not clear the filter but leaves only the rows where the property is `NULL`. By default, case-insensitive strings are filtered by full-text search (`Acme` also leaves `Acme Retail`), and for any string a comma in the value separates several values unless it is escaped with a backslash.
 
+9. `COLUMNS` does not affect filters: with `revenue(c, m) COLUMNS (m)` on the form, `FILTERS revenue(c, m)` is applied to one of the two object groups, for the current object of the other one. To keep the rows that have a value in any of the columns, the assistant MUST filter by a property that does not take the objects of the columns, for example by a total: `FILTERS totalRevenue(c)`.
+
 ### Flow rules (`WAIT`, `NOWAIT`)[​](#flow-rules-wait-nowait "Direct link to flow-rules-wait-nowait")
 
 1. With neither option given, the platform picks the mode itself: the operator works synchronously when the form opens in a modal location, when the form it is opened from is modal, or when the current session may still be used afterwards, and asynchronously otherwise.
