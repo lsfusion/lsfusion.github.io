@@ -16,7 +16,7 @@
 
 * `propertyId`
 
-  [Идентификатор](/ru/IDs.md#propertyid) свойства, значение которого изменяется. Свойство должно быть [изменяемым](/ru/Property_change_CHANGE.md#changeable).
+  [Идентификатор](/ru/IDs.md#propertyid) свойства, значение которого изменяется. Свойство должно быть [изменяемым](/ru/Property_change_CHANGE.md#changeable). Иначе платформа выдаёт ошибку при загрузке модуля.
 
 * `expr1, ..., exprN`
 

@@ -32,6 +32,8 @@ WHEN eventClause DROPPED(rightExpr) DO
     DROPACTION(leftPropertyId(param1, ..., paramN));
 ```
 
+What `SETACTION` and `DROPACTION` change for each kind of property is described in [Simple constraints](/Simple_constraints.md).
+
 ### Parameters[​](#parameters "Direct link to Parameters")
 
 * `leftPropertyId`
