@@ -31,7 +31,7 @@
 * [Оператор `RECURSION`](/ru/RECURSION_operator.md)
 * [Оператор `ROUND`](/ru/ROUND_operator.md)
 * [Оператор `STRUCT`](/ru/STRUCT_operator.md)
-* [Оператор `UNGROUP`](/ru/UNGROUP_operator.md)
+* [Оператор `UNGROUP`](/ru/UNGROUP_operator.md) (на данный момент не реализован)
 * [Оператор преобразования типа](/ru/Type_conversion_operator.md)
 * [Операторы `AND`, `OR`, `NOT`, `XOR`](/ru/AND_OR_NOT_XOR_operators.md)
 * [Операторы `IS`, `AS`](/ru/IS_AS_operators.md)
