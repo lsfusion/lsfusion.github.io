@@ -16,9 +16,9 @@
 
    Exceptions that do NOT nullify on one `NULL` operand: the selection operators — `OVERRIDE` (returns the first non-`NULL` operand) and `IF ... THEN ... ELSE`, which returns the selected value as is (`ELSE` for a `NULL` condition, `THEN` otherwise), so `IF TRUE THEN NULL ELSE 1` is `NULL` — `MIN` / `MAX`, the arithmetic `(+)` / `(-)` (numeric only: it does not concatenate strings), `CONCAT` (concatenation skips `NULL` with its separator), and `GROUP` aggregates (`GROUP SUM`, `GROUP MAX`, etc.) — a `NULL` operand or value is skipped. `OR`, `NOT` and `XOR` do not propagate either: a non-`NULL` operand reads as `TRUE`, so `NULL OR TRUE` and `NOT NULL` are `TRUE`. `AND` does: it is `TRUE` only when both operands are non-`NULL`, so `TRUE AND NULL` is `NULL`. `GROUP LAST` skips a `NULL` only without `WHERE`, when non-`NULL`ness of the aggregated expression is the condition. With `WHERE`, each matching row contributes its value, including `NULL`.
 
-   These exceptions still yield `NULL` when:
+   These exceptions still yield `NULL` when (see also rule 21):
 
-   * every operand or aggregated value is `NULL` — except `NOT`, which answers `TRUE` there;
+   * the aggregated set is empty, or every operand or aggregated value is `NULL` — except `NOT`, which answers `TRUE` there;
    * `(+)` / `(-)` or `GROUP SUM` produces `0` (zero is returned as `NULL`).
 
    A custom formula (`FORMULA`) runs as written. The platform does not check it against its form's rules. Without the trailing `NULL` the SQL text MUST return `NULL` when any argument is `NULL`: an SQL function returning a value for `NULL` input (`concat`, `COALESCE`, `string_to_array` with a `NULL` delimiter) needs an explicit check (`CASE WHEN $2 IS NULL THEN NULL ELSE ... END`). With the trailing `NULL` the SQL text MUST return a non-`NULL` value when any argument is non-`NULL`, see [custom formula](/Custom_formula_FORMULA.md#null).
@@ -109,6 +109,14 @@
 19. The assistant MUST use `GROUP ... WHERE` only with `AGGR`, `NAGGR`, `CONCAT` or `LAST`. For `SUM`, `MAX`, `MIN` and `EQUAL` the condition goes into the aggregated expression with `IF` (`GROUP MAX f(x) IF cond(x) BY k(x)`), because these grouping types do not accept `WHERE` — see the [`GROUP` operator](/GROUP_operator.md).
 
 20. `AGGR` creates an object only when the aggregated property becomes non-`NULL`. When adding it over data on which that property is already non-`NULL`, the assistant MUST create the missing objects with a separate action, see [aggregations](/Aggregations.md).
+
+21. A numeric expression is `NULL` where the domain means `0` either when no value is present yet (an unset property, `IF` without `ELSE`, `GROUP` over an empty set) or when `(+)` / `(-)` or `GROUP SUM` produces `0` (rule 3). The assistant SHOULD NOT wrap the property itself or operands of `(+)` / `(-)` and `GROUP SUM` in `OVERRIDE ..., 0` (rule 5), and MUST test for zero or non-zero by rule 8 (`NOT expr` and `expr`), not with `expr = 0` or `(OVERRIDE expr, 0) = 0`: on an empty set `(GROUP SUM 1 IF in(Order o)) = 0` yields `NULL`, whereas `IF NOT (GROUP SUM 1 IF in(Order o)) THEN ...` holds.
+
+    The assistant MUST substitute `0` (`OVERRIDE expr, 0`, `IF cond THEN val ELSE 0`) only on the specific operand where such a `NULL` would otherwise skew the result (verifying both boundary cases — no data yet and a result of `0`):
+
+    * in an inequality or a comparison with another value: `shortage(OrderDetail d) = ordered(d) (-) shipped(d) IF ordered(d) > (OVERRIDE shipped(d), 0);` (without `OVERRIDE`, the shortage is `NULL` when nothing has been shipped);
+    * in `MIN` / `MAX` and `GROUP MIN` / `GROUP MAX`: `minBalance(Item i) = GROUP MIN (OVERRIDE balance(i, DATE dt), 0) IF hasDemand(i, dt);` (without `OVERRIDE`, a zero balance is skipped by the minimum);
+    * in an operand of `+`, `-`, `*`, `/` where `NULL` would make the whole result `NULL` (or when the number `0` itself is returned as a value): `total(Item x) = base(x) + (IF extra(x) THEN 7 ELSE 0);` `number(Book b) <- (OVERRIDE (GROUP MAX number(Book bb)), 0) + (PARTITION SUM 1 IF imported(b) ORDER b) WHERE imported(b);`
 
 ### Abstract property rules (`+=`)[​](#abstract-property-rules- "Direct link to abstract-property-rules-")
 
