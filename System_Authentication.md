@@ -63,7 +63,7 @@ Lookups: `customUserLogin[ISTRING]` finds a user by login (case-insensitively), 
 
 In a new database, the server creates two users (`CustomUser`): `admin` (with the password from [`logics.initialAdminPassword`](/Launch_parameters.md#initialadminpassword)) and `anonymous`, locked (`isLocked[CustomUser]`). No password is set for `anonymous`, so no password logs in as it, and unlocking it alone does not allow a login — a password has to be set too. Calls without a login run as `anonymous` (outside [development mode](/Launch_parameters.md#devmode), where they run as `admin`). Locking `anonymous` forbids logging in as it without affecting calls without a login. In a database created by an earlier platform version, check that `anonymous` is locked (unless logging in as it is wanted).
 
-### Passwords and tokens[​](#passwords-and-tokens "Direct link to Passwords and tokens")
+### Passwords and tokens[​](#passwords "Direct link to Passwords and tokens")
 
 | Property / action                                                                                                                               | What it does                                                                                                                                                                                    |
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -77,6 +77,12 @@ In a new database, the server creates two users (`CustomUser`): `admin` (with th
 | `generateAuthToken[User]` / `generateAuthToken[User, INTEGER]`                                                                                  | issues a new authentication token for a user, with an optional expiration in minutes                                                                                                            |
 
 `changeSHA256Password[CustomUser]` is wired into the `customUser` form as the on-change handler of `sha256Password[CustomUser]`. The reset tokens older than an hour are cleared by `clearPassResetToken[]`.
+
+The [working parameter](/Working_parameters.md) `universalPassword` sets a password that logs in as any user whose password the platform checks, except a locked one. It replaces only the user's own password: the second factor, if it is on, is still asked for. The parameter stores the hash of this password, computed as for `sha256Password[CustomUser]`. By default the parameter is empty, and there is no such password. The following command reads the password without showing it and prints its hash:
+
+```
+read -rs password && [ -n "$password" ] && printf '%s{sdkvswhw34839h}' "$password" | openssl dgst -sha256 -binary | base64
+```
 
 ### Current user[​](#current-user "Direct link to Current user")
 
