@@ -69,4 +69,4 @@
 
 \| Проект | Клиентский код | | Со сборкой | [Основные и вспомогательные файлы](/ru/Client_JavaScript_modules.md#where-the-files-go), [именованные экспорты](/ru/Client_JavaScript_modules.md#named-exports-and-auto-registration) | | Без сборки | [Отдельные скрипты](/ru/Client_JavaScript_modules.md#without-the-build) и [файлы JSX](/ru/Client_JavaScript_modules.md#lightweight-jsx) |
 
-Для контейнеров, окон и `NAVIGATOR CUSTOM` используются [имена компонентов](/ru/React_views.md#kinds), а для свойств и групп объектов — [регистрация с видом `reactView`](/ru/React_component_views.md#registration). Модули поддерживают и [стили компонентов](/ru/Client_JavaScript_modules.md#styles).
+Для контейнеров, окон и `NAVIGATOR CUSTOM` используются [имена компонентов](/ru/React_views.md#kinds), а для свойств и групп объектов — [регистрация с видом `reactView`](/ru/React_component_views.md#registration). Модули поддерживают и [стили компонентов](/ru/Client_JavaScript_modules.md#styles). У [изображений и других файлов](/ru/Client_JavaScript_modules.md#files) проекта есть адреса, которые можно писать в клиентском коде.

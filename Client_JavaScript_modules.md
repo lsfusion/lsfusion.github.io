@@ -184,7 +184,7 @@ The pass is not a substitute for [`window.lsfusion.List`](/React_rendering.md#re
 
 ### Styles[​](#styles "Direct link to Styles")
 
-A module can `import` CSS. esbuild gathers all CSS reachable from the module — its own `import "./styles.css"` and the CSS of any third-party library it imports — into a sibling *web/.compiled/\<name>.css*, which is loaded automatically together with the bundle (no `onWebClientInit` entry, and no separate registration for a library's CSS). Fonts and images that the CSS references through `url()` are inlined into the compiled stylesheet as data URLs, so it is self-contained. Load large images separately (for example through `onWebClientInit`) to keep the stylesheet from growing.
+A module can `import` CSS. esbuild gathers all CSS reachable from the module — its own `import "./styles.css"` and the CSS of any third-party library it imports — into a sibling *web/.compiled/\<name>.css*, which is loaded automatically together with the bundle (no `onWebClientInit` entry, and no separate registration for a library's CSS). Fonts and images that the CSS references through `url()` are inlined into the compiled stylesheet as data URLs, so it is self-contained. Load large images [separately](#files) to keep the stylesheet from growing.
 
 The class names of a **CSS module** (`import styles from "./Component.module.css"`, used as `className={styles.root}`) are scoped per module, so styles of different components on the same form do not collide. A plain `import "./Component.css"` (or a third-party library's CSS) is global.
 
@@ -195,3 +195,60 @@ CSS preprocessors (Sass/SCSS, Less, Stylus) and utility frameworks that generate
 A standalone stylesheet, such as the CSS of a classic custom component, can use [stylesheet loading without a build](/CSS_view_styles.md#stylesheet-loading).
 
 Styles can use the [page’s color-theme attribute](/CSS_view_styles.md#color-theme) to follow the interface theme.
+
+### Images and other files[​](#files "Direct link to Images and other files")
+
+Client code shows an image, or loads any other file, by its address. A file of *src/main/resources/web* has the address `file/<path>`, where `<path>` is the path of the file in *web*. Nothing is registered for it. For example, a component marks a paid order with an image of the project, *src/main/resources/web/icons/paid.png*, and shows an image and a file of the order from the database:
+
+```
+paid 'Paid' = DATA BOOLEAN (Order);
+photo 'Photo' = DATA IMAGEFILE (Order);
+scan 'Scan' = DATA PDFFILE (Order);
+
+FORM orderPictures
+    OBJECTS o = Order
+    PROPERTIES(o) paid, photo, scan
+;
+
+DESIGN orderPictures {
+    BOX(o) { custom = 'OrderPictures'; }
+}
+```
+
+```
+function OrderPictures({ data }) {
+    const { Image } = window.lsfusion;
+    return <div>
+        {data.o.list.map(row => <p key={row.key}>
+            {row.paid.value && <img src="file/icons/paid.png" alt="Paid"/>}
+            <Image value={row.photo.value}/>
+            {row.scan.value && <a href={row.scan.value} target="_blank">Scan</a>}
+        </p>)}
+    </div>;
+}
+```
+
+The address `file/icons/paid.png` works the same way in a classic custom view, in a `fetch` call and in the markup of a value of the `HTML` class. The path in it is exact: `file/paid.png` is only *web/paid.png*, while `onWebClientInit('paid.png')` finds a resource by its name, whatever folder it lies in.
+
+A browser keeps a file it has got by its address for a day. A changed file is asked for before the day is over when something is added to the address: `file/icons/paid.png?v=2`.
+
+The web server gives these addresses to every user the web client shows its pages to. The action that returns the files, `Utils.getWebFile`, can also be called over HTTP without signing in, so any file of *web* can be read by whoever knows its path. A script is given as it is written, and so is a *.jsx* file, without its [transformation](#lightweight-jsx) into a plain script. A file that only some of the users may see is kept outside the folder. The pages shown before the login do not get the files by these addresses. The addresses `file/static/...`, `file/temp/...` and `file/dev/...` are the web server's own, so a file of the folder *static*, *temp* or *dev* of *web* has no address. A file whose path contains `%`, `;` or `..` has none either. When pages of several application servers are open in one browser, an address may give the file of another of them.
+
+[]()
+
+A relative address in a file — `url(icons/paid.png)` in a stylesheet without a build, `import('./chunk.js')` in a library — leads to a file of *web* when the stylesheet or the library is itself loaded by its address:
+
+```
+onWebClientInit() + {
+    onWebClientInit('file/app.css') <- 1; // url(icons/paid.png) in web/app.css is the file web/icons/paid.png
+}
+```
+
+A file that is not in *web* gets its address in other ways:
+
+| File                                                                                                | Address                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A resource named in the *.lsf* code                                                                 | [`$R{resourceName}`](/String_literal.md) in a string the custom view is given: a value of a property, a string of a `JSON` value                                                             |
+| A value of a file class                                                                             | the value itself in a [React view](/React_projection.md#values), where [`Image`](/React_rendering.md#image) draws the value of an image class; `LINK(file)` in a string or in a `JSON` value |
+| A file client code names at run time                                                                | the [result](/Form_and_navigator_controllers.md#result) of a call of an action that returns the file                                                                                         |
+| An image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.svg`) or a font a module of the build imports | the imported value, a data URL                                                                                                                                                               |

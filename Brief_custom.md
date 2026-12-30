@@ -69,4 +69,4 @@ An [edit function](/Edit_functions.md) replaces the editing of one value, indepe
 
 \| Project | Client code | | With the build | [Entry files and shared helpers](/Client_JavaScript_modules.md#where-the-files-go), [named exports](/Client_JavaScript_modules.md#named-exports-and-auto-registration) | | Without the build | [Standalone scripts](/Client_JavaScript_modules.md#without-the-build) and [JSX files](/Client_JavaScript_modules.md#lightweight-jsx) |
 
-For containers, windows and `NAVIGATOR CUSTOM`, use [component names](/React_views.md#kinds). For a property or object group, see [`reactView` registration](/React_component_views.md#registration). Modules also support [component styles](/Client_JavaScript_modules.md#styles).
+For containers, windows and `NAVIGATOR CUSTOM`, use [component names](/React_views.md#kinds). For a property or object group, see [`reactView` registration](/React_component_views.md#registration). Modules also support [component styles](/Client_JavaScript_modules.md#styles). The [images and other files](/Client_JavaScript_modules.md#files) of the project have addresses client code can write.
