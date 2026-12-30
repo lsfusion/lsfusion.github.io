@@ -73,7 +73,7 @@
 
 1. The assistant SHOULD put an action the view needs on the form and run it through [a React member](/React_view_controller.md#value-request) or [`changeProperty` in a classic group](/Render_functions.md#property-changes). Neither form edit requires `CUSTOMS` or `@@api`. When the arguments require a [server call](/Form_and_navigator_controllers.md#calling-the-server) (for example an array), the assistant MUST list the target of `exec` or `change` in the form's `CUSTOMS` block.
 
-2. For calls a custom view needs, the assistant MUST prefer [`CUSTOMS`](/Form_and_navigator_controllers.md#access), which grants access only through this form, and reserve `@@api` for actions and properties to expose through the external HTTP API as well. `CUSTOMS` does not restrict argument values, so every listed entry MUST be safe for arbitrary ids and values. `eval` and `evalAction` run arbitrary scripts and remain subject to API access checks.
+2. For calls a custom view needs, the assistant MUST prefer [`CUSTOMS`](/Form_and_navigator_controllers.md#access), which grants access only through this form, and reserve `@@api` for actions to expose through the external HTTP API as well. `CUSTOMS` does not restrict argument values, so every listed entry MUST be safe for arbitrary ids and values. `eval` and `evalAction` run arbitrary scripts and remain subject to API access checks.
 
 ## Client code[​](#client-code "Direct link to Client code")
 
