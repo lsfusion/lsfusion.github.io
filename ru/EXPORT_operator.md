@@ -8,7 +8,9 @@
 EXPORT [exportFormat] FROM [columnId1 =] propertyExpr1, ..., [columnIdN = ] propertyExprN 
   [WHERE whereExpr] [ORDER orderExpr1 [DESC], ..., orderExprL [DESC]]
   [TOP topExpr] [OFFSET offsetExpr] [TO propertyId]
-EXPORT formName [OBJECTS objName1 = expr1, ..., objNameK = exprK] [exportFormat] 
+EXPORT formName [OBJECTS objName1 = expr1, ..., objNameK = exprK]
+  [FILTERS filterExpr1, ..., filterExprP]
+  [exportFormat] 
   [TOP topSelect]
   [OFFSET offsetSelect]
   [TO exportTo]
@@ -86,6 +88,10 @@ TABLE
 * `expr1 ... exprK`
 
   [Выражения](/ru/Expression.md), значения которых определяют фильтруемые (фиксированные) значения для объектов формы.
+
+* `filterExpr1, ..., filterExprP`
+
+  Список [выражений](/ru/Expression.md), используемых как дополнительные фильтры, добавляемые к форме. Каждое выражение должно использовать хотя бы один объект формы. Если имя параметра вызывающего контекста совпадает с именем объекта формы, это имя обозначает параметр.
 
 * `propertyExpr1, ..., propertyExprN`
 
