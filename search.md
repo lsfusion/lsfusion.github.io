@@ -45,4 +45,4 @@ More
 * [GitHub](https://github.com/lsfusion/platform)
 * [License](/license/)
 
-Copyright © 2026 lsFusion Foundation. Content licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built with Docusaurus.
+Copyright © 2027 lsFusion Foundation. Content licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built with Docusaurus.
